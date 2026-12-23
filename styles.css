@@ -1282,7 +1282,6 @@
 .sound { padding: 10px 12px; color: #575278; background: #fff; border: 1px solid #b9b7cb; }
 .sound[aria-pressed="true"] { color: #92929c; background: #ececf0; }
 @media (max-width: 420px) { .gameBtns { gap: 5px; } .gameBtns .btn { padding: 10px 8px; } }
-@media (prefers-reduced-motion: reduce) { .actorIcon { transition: none; } .collectible { animation: none; } }
 
 /* Keep the connector at the end of a long chain easy to reach. */
 .dropzone { padding-bottom: 36px; }
@@ -1353,7 +1352,6 @@
   .aiLabSteps span { font-size: 10px; }
   .aiLabStats { gap: 5px; }
 }
-@media(prefers-reduced-motion:reduce) { .aiTrainingBar:before { animation: none; } }
 
 /* Each learner has one row; finishing can hand the game to the next learner. */
 .finishPanel { position: relative; max-height: calc(100dvh - 40px); overflow-y: auto; }
@@ -1529,7 +1527,6 @@
 .goalLegend, .collectibleLegend { padding: 4px 7px; border-radius: 5px; font-size: 10px; font-weight: 800; }
 .goalLegend { background: #dcf8e9; color: #14643e; border: 2px solid #29c873; }
 .collectibleLegend { background: #dff6fd; color: #14556d; border: 2px solid #29bddc; }
-@media(prefers-reduced-motion:reduce) { .board[data-world] .tile.goal { animation: none; } }
 
 /* Lift the complete tail of a chain and leave it anywhere on the canvas. */
 .workspace .workBlock.dragging, .workspace .repeatGroup.dragging {
@@ -1597,9 +1594,6 @@
 @keyframes characterSwim { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-3%) rotate(2deg); } }
 @keyframes characterSuspension { 0%,100% { transform: translateY(0) rotate(-.6deg); } 50% { transform: translateY(-1%) rotate(.6deg); } }
 @keyframes characterWheel { to { transform: rotate(360deg); } }
-@media (prefers-reduced-motion: reduce) {
-  .is-walking .actorIcon, .is-walking .spritePart { animation: none; }
-}
 
 .clearConfirmDialog { width: min(420px, calc(100vw - 32px)); margin: auto; padding: 26px; color: #34383d; background: #fff; border: 1px solid #d6d9df; border-radius: 10px; box-shadow: 0 16px 64px #17105f40; }
 .clearConfirmDialog::backdrop { background: #15103499; }
@@ -1796,9 +1790,6 @@ button { touch-action: manipulation; }
 @keyframes mission-float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
 @keyframes mission-progress { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 @keyframes mission-dots { from { opacity: .3; } to { opacity: 1; } }
-@media (prefers-reduced-motion: reduce) {
-  .levelTransition[open], .levelTransition.is-leaving, .transitionRobot, .transitionDots, .transitionTrack span { animation: none; }
-}
 
 /* Language choice belongs only to the mission introduction. */
 .introductionHeader { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 12px; margin-bottom: 3px; }
@@ -1915,6 +1906,7 @@ button { touch-action: manipulation; }
 .repeatHead::after { content:''; position:absolute; left:20px; bottom:-10px; width:20px; height:6px; background:#cf3546; clip-path:polygon(0 0,100% 0,75% 90%,25% 90%); z-index:2; }
 .dropzone > .repeatGroup { margin-bottom:-6px; }
 .dropzone > .repeatGroup:last-child { margin-bottom:0; }
+.blockSetting.turnChoice { border-color:#b9a5ee; color:#3d2688; cursor:pointer; }
 .blockSetting { max-width:118px; margin-left:4px; padding:2px 3px; border:1px solid #88c7bf; border-radius:3px; color:#143b35; background:#fff; font-size:12px; }
 .workBlock.clipboard-selected, .repeatGroup.clipboard-selected, .eventGroup.clipboard-selected > .eventHat { filter:drop-shadow(0 0 2px #1565ff) drop-shadow(0 0 2px #1565ff); }
 .blockContextMenu { position:fixed; z-index:12000; min-width:180px; padding:5px; background:#fff; border:1px solid #d4d7df; border-radius:7px; box-shadow:0 6px 24px #18204f30; }
@@ -1925,3 +1917,129 @@ button { touch-action: manipulation; }
 .blockContextMenu kbd { font-size:11px; color:#7a8090; }
 .palette .eventPaletteBlock:has(.blockSetting) { white-space:normal; height:auto; min-height:36px; }
 @media(max-width:760px) { .palette .blockSetting { max-width:100%; margin:3px 0 0; } }
+
+/* Map language in every mission: bright = collect, green = goal, red X = blocked. */
+.board[data-world] .tile.collectible,
+.board[data-world] .tile.eventObject-good,
+.board[data-world] .tile.eventObject-bonus {
+  background: radial-gradient(circle, #fffdf0 25%, #ffe27a);
+  border: 3px solid #ffc400; outline: 2px solid #fff; outline-offset: 0;
+  z-index: 2; animation: collectGlow 1s ease-in-out infinite alternate;
+}
+.board[data-world] .tile.goal { background: radial-gradient(circle, #f1fff6 25%, #86efb2); }
+.board[data-world] .tile.eventObject-bad {
+  background: radial-gradient(circle, #ffe3e8, #f0808f); border: 3px dashed #d81e3f;
+}
+.board .collectible .missionIcon, .board .goal .missionIcon,
+.board .eventObject-good .missionIcon, .board .eventObject-bonus .missionIcon { animation: collectBounce 1s ease-in-out infinite alternate; }
+@keyframes collectGlow { from { box-shadow: 0 0 5px #ffc40099; } to { box-shadow: 0 0 18px 4px #ffd84d; } }
+@keyframes collectBounce { from { transform: translateY(1px) scale(.95); } to { transform: translateY(-2px) scale(1.06); } }
+
+.board[data-world] .tile.obstacle { background: linear-gradient(145deg, #7c2734, #4d1420); border: 2px solid #f0445a; }
+.board .obstacle .obstacleIcon { opacity: .5; }
+.board[data-world] .tile.obstacle:after {
+  content: ""; position: absolute; inset: 14%; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M8 8L32 32M32 8L8 32' stroke='white' stroke-width='10'/%3E%3Cpath d='M8 8L32 32M32 8L8 32' stroke='%23f0243f' stroke-width='6'/%3E%3C/g%3E%3C/svg%3E") center / contain no-repeat;
+}
+.collectibleLegend, .goalLegend.collectOnly { background: #fff5cc; color: #6b4a00; border-color: #ffc400; }
+.obstacleLegend { padding: 4px 7px; border: 2px solid #f0445a; border-radius: 5px; background: #ffe8eb; color: #9b1027; font-size: 10px; font-weight: 800; }
+
+/* AI lab: one clear instruction and one large action per step. */
+.aiLabModal .levelIcon, .aiLabModal #levelResult, .aiLabModal #nextLevelBtn:disabled { display: none; }
+.aiLabModal h1 { margin: 0 0 12px; }
+.aiLabModal .aiOutcome { margin-top: 0; }
+.aiLabSteps span { font-size: 15px; }
+.aiTask { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; padding: 12px 16px; border: 2px solid #ffc400; border-radius: 12px; background: #fff7d6; }
+.aiTask > span { font-size: 36px; line-height: 1; }
+.aiOutcome .aiTask h2 { margin: 0; font-size: clamp(18px, 2.4vw, 23px); color: #2b1d52; }
+.aiOutcome .aiTask p { margin: 4px 0 0; font-size: 16px; color: #554a2a; }
+.aiCards { margin-top: 0; }
+.aiAnimalCard { border-width: 3px; }
+.aiAnimalCard.is-next { border-color: #ffc400; animation: collectGlow 1s ease-in-out infinite alternate; }
+.aiAnimalCard.is-cat, .aiAnimalCard.is-dog { border-color: #29b86e; background: #f2fcf6; }
+.aiOutcome .aiLabelChoices button { padding: 12px 4px; font-size: 15px; }
+.aiOutcome .aiLabelChoices button[aria-pressed="true"] { background: #1d8f53; border-color: #1d8f53; }
+.aiLabModal .aiPrimary { display: block; width: min(100%, 380px); margin: 16px auto 0; padding: 15px 18px; font-size: 18px; }
+.aiTestDots { display: flex; justify-content: center; gap: 9px; margin-bottom: 10px; }
+.aiTestDots i { width: 13px; height: 13px; border-radius: 50%; background: #d8cfe8; }
+.aiTestDots .current { background: #ffc400; box-shadow: 0 0 0 3px #ffc40055; }
+.aiTestDots .done { background: #29b86e; }
+.aiRobot { font-size: 64px; line-height: 1.1; }
+.aiBubble { position: relative; display: inline-block; min-width: 200px; margin-top: 14px; padding: 13px 20px; border: 2px solid #bfaeea; border-radius: 16px; background: #fff; font-size: 17px; color: #493476; }
+.aiBubble:before { content: ""; position: absolute; top: -9px; left: calc(50% - 8px); width: 14px; height: 14px; border: solid #bfaeea; border-width: 2px 0 0 2px; background: #fff; transform: rotate(45deg); }
+.aiPrediction .aiBubble strong { margin: 4px 0 0; font-size: 30px; }
+.aiReview { gap: 14px; margin-top: 16px; }
+.aiReview .btn { flex: 1; max-width: 300px; padding: 15px 10px; font-size: 18px; color: #fff; }
+.aiReview .aiYes { background: #1d8f53; }
+.aiReview .aiNo { background: #cf2f48; }
+.aiOutcome .aiLabNotice { margin: 14px 0 0; border: 2px solid #f0a53a; background: #fff0db; color: #6b3f00; font-size: 16px; font-weight: 700; text-align: center; }
+.aiOutcome .aiTraining h2, .aiOutcome .aiLabFinished h2 { font-size: 24px; }
+.aiLabFinished > p { font-size: 16px; }
+.aiLabStats { grid-template-columns: repeat(2, 1fr); }
+.aiLabStats span { font-size: 15px; }
+@media(max-width:620px) {
+  .aiLabModal .aiReview { flex-direction: row; }
+  .aiRobot { font-size: 46px; }
+  .aiNewCard svg { max-height: 120px; }
+}
+
+/* Collect first, then deliver: checklist under the map and a lock on the goal. */
+#missionChecklist { width: 100%; }
+#missionChecklist .checklistRow { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin-bottom: 6px; }
+#missionChecklist .checklistTitle { font-size: 11px; font-weight: 800; color: #2b1d52; }
+.collectibleLegend.is-done { background: #dcf8e9; color: #14643e; border-color: #29c873; }
+.goalLegend.is-locked { background: #eef0f3; color: #59616d; border-color: #aab2bd; }
+.board[data-world] .tile.goal.locked { background: radial-gradient(circle, #eef1f4 25%, #b9c2cc); border-color: #8793a1; box-shadow: none; animation: none; }
+.board .goal.locked .missionIcon { opacity: .6; animation: none; }
+.board .tile.goal.locked:after { content: "🔒"; position: absolute; z-index: 2; right: -3px; bottom: -3px; font-size: clamp(13px, 1.6vw, 22px); line-height: 1; pointer-events: none; }
+
+/* Mission 12 data-type sorting game. */
+.dataSample { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 20px; border: 1px solid #e1d7ef; border-radius: 12px; background: #fff; }
+.dataSample span { font-size: 84px; line-height: 1.1; }
+.dataSample b { font-size: 21px; color: #2b1d52; }
+.dataChoices { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.dataChoices .btn { padding: 16px 6px; font-size: 18px; color: #fff; }
+.dataChoices .btn:disabled { opacity: .3; cursor: default; }
+.sort-image { background: #1c6fc4; } .sort-audio { background: #b34a00; } .sort-text { background: #1d8053; }
+.dataGroups { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+.dataGroups div { padding: 14px 6px; border-radius: 10px; background: #fff; }
+.dataGroups b { display: block; font-size: 15px; color: #493476; }
+.dataGroups span { display: block; margin-top: 8px; font-size: 32px; }
+@media(max-width:620px) { .dataChoices .btn { font-size: 14px; } .dataSample span { font-size: 60px; } .dataGroups b { font-size: 12px; } }
+
+/* Themed scene behind translucent tiles; the grid stays visible for counting steps. */
+.board[data-world] { background-size: cover; background-position: center; background-repeat: no-repeat; }
+/* Tiles cover most of the scene, so it reads as a faint hint and never competes with the robot. */
+.board[data-world] .tile:not(.obstacle):not(.goal):not(.collectible):not(.eventObject) {
+  background: color-mix(in srgb, var(--floor-bottom) 62%, transparent); border: 1.5px solid color-mix(in srgb, var(--floor-line) 75%, transparent); box-shadow: none;
+}
+.board[data-world="ice"] .tile:not(.obstacle):not(.goal):not(.collectible):not(.eventObject),
+.board[data-world="farm"] .tile:not(.obstacle):not(.goal):not(.collectible):not(.eventObject) { background: color-mix(in srgb, var(--floor-top) 62%, transparent); }
+/* The robot stands on a bright disc with a clear ring. */
+.board .actor:before {
+  content: ""; position: absolute; inset: 3%; z-index: -1; border-radius: 50%;
+  background: radial-gradient(circle, #fff 45%, #d9f3ff); border: 3px solid #14b8f5; box-shadow: 0 0 0 2px #fff, 0 0 14px 3px #14b8f5b3;
+  animation: actorRing 1.2s ease-in-out infinite alternate;
+}
+@keyframes actorRing { to { box-shadow: 0 0 0 2px #fff, 0 0 20px 7px #14b8f5cc; } }
+.board[data-world] .tile.spawn:after { opacity: .4; }
+.board .obstacle .obstacleIcon { opacity: .85; }
+.board[data-world] .tile.obstacle:after { inset: 20%; opacity: .9; }
+
+/* Movement, pickup and collision effects. */
+.mapFx { position: absolute; z-index: 5; pointer-events: none; }
+.mapFx i { position: absolute; left: 50%; top: 50%; font-style: normal; line-height: 1; will-change: transform, opacity; }
+.mapFx .pickedItem { font-size: 1.7em; filter: drop-shadow(0 0 6px #fff); }
+.mapFx .dust, .mapFx .bubble, .mapFx .airRing { width: .75em; height: .75em; border-radius: 50%; }
+.mapFx .dust { background: radial-gradient(circle, #fffc, #e6d3b866 60%, transparent 72%); }
+.mapFx .bubble { width: .5em; height: .5em; border: 2px solid #d8fbff; background: #ffffff40; }
+.mapFx .airRing { width: 2em; height: .8em; border: 2px solid #5ab4dd; }
+.dizzy { position: absolute; z-index: 2; left: 50%; top: -6%; width: 80%; height: 26%; transform: translateX(-50%); pointer-events: none; }
+.dizzy i { position: absolute; left: 50%; top: 50%; font-style: normal; font-size: clamp(9px, 1.1vw, 16px); line-height: 1; animation: dizzyOrbit .8s linear infinite; }
+.dizzy i:nth-child(2) { animation-delay: -.27s; } .dizzy i:nth-child(3) { animation-delay: -.53s; }
+@keyframes dizzyOrbit {
+  0%, 100% { transform: translate(-50%,-50%) translate(-1.5em, 0) scale(.8); }
+  25% { transform: translate(-50%,-50%) translate(0, -.45em) scale(.6); opacity: .6; }
+  50% { transform: translate(-50%,-50%) translate(1.5em, 0) scale(.8); }
+  75% { transform: translate(-50%,-50%) translate(0, .45em) scale(1.1); }
+}

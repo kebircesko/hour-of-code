@@ -23,7 +23,7 @@
         icon: "📦",
         actor: "🤖",
         text: "Droni duhet ta marrë pakon me komponentë elektronikë.",
-        tip: "Tani duhen edhe kthesa.",
+        tip: "Shiko shigjetën ↑ te droni: ajo tregon nga do të ecë. Pas kthesës shto move forward.",
         rep: false
       },
       {
@@ -33,9 +33,9 @@
         s: [6, 5, 3],
         g: [1, 1],
         walls: ["5,3", "4,3", "2,4"],
-        icon: "🛰️",
+        icon: "📡",
         actor: "🤖",
-        text: "Dërgo roverin hapësinor te stacioni satelitor.",
+        text: "Çoje roverin te antena 📡, që t’i dërgojë të dhënat në Tokë.",
         tip: "Kujdes drejtimin e roverit.",
         rep: false
       },
@@ -45,29 +45,29 @@
         actorName: "Roboti nënujor",
         s: [5, 1, 0],
         g: [1, 5],
-        walls: ["4,2", "3,2", "3,3", "3,4"],
-        icon: "📡",
+        walls: ["4,2", "3,2", "3,3", "3,4", "1,2", "2,4"],
+        icon: "🐚",
         actor: "🤖",
-        text: "Mblidh të 2 sensorët e komunikimit 📡.",
-        tip: "Merr të dy sensorët, në cilëndo radhë. Shmang shkëmbinjtë.",
+        text: "Mblidh të 2 guackat 🐚 nga fundi i detit.",
+        tip: "Merr të dyja guackat, në cilëndo radhë. Shmang shkëmbinjtë.",
         rep: false,
         collectOnly: true,
-        collectibles: [{r:3,c:1,icon:'📡',label:'sensori i komunikimit'}, {r:1,c:5,icon:'📡',label:'sensori i komunikimit'}]
+        collectibles: [{r:3,c:1,icon:'🐚',label:'guacka'}, {r:1,c:5,icon:'🐚',label:'guacka'}]
       },
       {
         theme: "castle",
         name: "SIGURIA DIGJITALE",
         actorName: "Roboti i sigurisë",
         s: [6, 0, 0],
-        g: [1, 6],
+        g: [2, 6],
         walls: ["5,1", "4,1", "3,3", "2,3", "1,4"],
-        icon: "🔐",
+        icon: "🔑",
         actor: "🤖",
-        text: "Mblidh të 3 çelësat e enkriptimit 🔐.",
+        text: "Mblidh të 3 çelësat e enkriptimit 🔑.",
         tip: "Merr të tre çelësat, në cilëndo radhë. Planifiko rrugën para RUN.",
         rep: false,
         collectOnly: true,
-        collectibles: [{r:6,c:2,icon:'🔐',label:'çelësi i enkriptimit'}, {r:2,c:4,icon:'🔐',label:'çelësi i enkriptimit'}, {r:1,c:6,icon:'🔐',label:'çelësi i enkriptimit'}]
+        collectibles: [{r:6,c:2,icon:'🔑',label:'çelësi i enkriptimit'}, {r:2,c:4,icon:'🔑',label:'çelësi i enkriptimit'}, {r:2,c:6,icon:'🔑',label:'çelësi i enkriptimit'}]
       },
       {
         theme: "jungle",
@@ -93,7 +93,7 @@
         walls: ["5,2", "4,2", "3,4", "2,4"],
         icon: "🖥️",
         actor: "🤖",
-        text: "TRAJNO AI — roboti i laboratorit mbledh të dhënat, etiketat dhe modelin para stacionit.",
+        text: "1️⃣ Mblidh 📊 të dhënat, 🏷️ etiketat dhe 🧠 modelin. 2️⃣ Pastaj shko te kompjuteri 🖥️.",
         tip: "Kalo mbi 📊, 🏷️ dhe 🧠 para se të arrish te stacioni.",
         rep: true,
         collectibles: [
@@ -112,31 +112,32 @@
         walls: ["5,4", "4,4", "3,2", "2,2"],
         icon: "🧠",
         actor: "🤖",
-        text: "MËSOJE AI — roboti i sensorëve mbledh shembuj fotografie, zëri dhe shkrimi.",
+        text: "1️⃣ Mblidh 3 shembujt: 📷 fotografinë, 🎙️ zërin dhe ✍️ shkrimin. 2️⃣ Pastaj çoji te AI 🧠.",
         tip: "Dataset-i duhet të ketë 📷, 🎙️ dhe ✍️ para trajnimit.",
         rep: true,
         collectibles: [
           {r: 4, c: 6, icon: "📷", label: "fotografia"},
           {r: 1, c: 4, icon: "🎙️", label: "zëri"},
           {r: 1, c: 2, icon: "✍️", label: "shkrimi"}
-        ]
+        ],
+        sortGame: true
       },
       {
         theme: "city",
         name: "DËRGESA AUTONOME",
         actorName: "Roboti i dërgesave autonome",
         s: [6, 0, 0],
-        g: [2, 5],
-        walls: ["5,1", "4,1", "3,3", "2,3", "4,5"],
-        icon: "🏁",
+        g: [0, 6],
+        walls: ["5,1", "3,1", "4,3", "1,3", "2,5"],
+        icon: "🏠",
         actor: "🤖",
-        text: "DËRGESA AUTONOME — aktivizo sensorët AI të robotit para destinacionit.",
-        tip: "Roboti duhet të mbledhë 📡, 👁️ dhe 🛰️ që të lëvizë vetë.",
+        text: "1️⃣ Mblidh 📡 radarin, 📷 kamerën dhe 🗺️ hartën. 2️⃣ Pastaj çoje dërgesën te shtëpia 🏠.",
+        tip: "Rruga është si shkallë: gjej hapat që përsëriten dhe vendosi brenda një Repeat.",
         rep: true,
         collectibles: [
-          {r: 6, c: 2, icon: "📡", label: "radari"},
-          {r: 4, c: 3, icon: "👁️", label: "kamera AI"},
-          {r: 2, c: 4, icon: "🛰️", label: "navigimi"}
+          {r: 4, c: 1, icon: "📡", label: "radari"},
+          {r: 2, c: 3, icon: "📷", label: "kamera"},
+          {r: 0, c: 5, icon: "🗺️", label: "harta"}
         ]
       },
       {
@@ -150,7 +151,7 @@
         ],
         icon: "💻",
         actor: "🤖",
-        text: "TRAJNO ROBOTIN TËND — mblidh kartat e kafshëve dhe etiketat për laboratorin AI!",
+        text: "1️⃣ Mblidh kartat 🐱 dhe 🐶 dhe etiketat 🏷️. 2️⃣ Pastaj shko te kompjuteri 💻 dhe trajno robotin!",
         tip: "Mblidh 🐱, 🐶 dhe 🏷️. Në fund do ta trajnosh dhe testosh vetë robotin!",
         rep: true,
         collectibles: [
@@ -250,9 +251,10 @@
       });
     }
 
-    function swish(duration = .14, frequency = 1800, volume = .025) {
+    function swish(duration = .14, frequency = 1800, volume = .025, delay = 0) {
       const context = getAudioContext();
       if (!context) return;
+      const start = context.currentTime + delay;
       const buffer = context.createBuffer(1, Math.ceil(context.sampleRate * duration), context.sampleRate);
       const data = buffer.getChannelData(0);
       for (let i = 0; i < data.length; i++) data[i] = Math.random() * 2 - 1;
@@ -261,15 +263,15 @@
       const gain = context.createGain();
       source.buffer = buffer;
       filter.type = "bandpass";
-      filter.frequency.setValueAtTime(frequency, context.currentTime);
-      filter.frequency.exponentialRampToValueAtTime(frequency * .45, context.currentTime + duration);
+      filter.frequency.setValueAtTime(frequency, start);
+      filter.frequency.exponentialRampToValueAtTime(frequency * .45, start + duration);
       filter.Q.value = .7;
-      gain.gain.setValueAtTime(.0001, context.currentTime);
-      gain.gain.exponentialRampToValueAtTime(volume, context.currentTime + .025);
-      gain.gain.exponentialRampToValueAtTime(.0001, context.currentTime + duration);
+      gain.gain.setValueAtTime(.0001, start);
+      gain.gain.exponentialRampToValueAtTime(volume, start + .025);
+      gain.gain.exponentialRampToValueAtTime(.0001, start + duration);
       source.connect(filter); filter.connect(gain); gain.connect(audioBus);
       soundVoices.add(source);
-      source.start();
+      source.start(start);
       source.onended = () => { soundVoices.delete(source); source.disconnect(); filter.disconnect(); gain.disconnect(); };
     }
 
@@ -312,28 +314,76 @@
       };
     }
 
+    // Low knock with a falling pitch: footsteps, wheels and impacts.
+    function thump(frequency, delay = 0, volume = .09, duration = .1) {
+      tone(frequency, duration, {delay, to: frequency * .5, volume, partials: [1, .3]});
+    }
+    function bubbles(count = 4, delay = 0, volume = .045) {
+      for (let i = 0; i < count; i++) {
+        const pitch = 320 + Math.random() * 380;
+        tone(pitch, .09, {delay: delay + i * .07, to: pitch * 1.9, volume, partials: [1]});
+      }
+    }
+    // Every robot moves with its own sound; "d" is the length of one step in seconds.
     const characterSoundProfiles = [
-      {name: "Servo i robotit eksplorues", pitch: 659, turn: 520, motor: 190,
-        move: () => { motorSound(190, .26, {to: 110, pulse: 12}); tone(880, .12, {volume: .024, delay: .2}); }},
+      {name: "Hapat e robotit eksplorues", pitch: 659, turn: 520, motor: 190,
+        move: d => { [0, d / 2].forEach(t => { thump(210, t, .1); swish(.05, 1500, .02, t); }); motorSound(190, d * .6, {to: 130, pulse: 12, volume: .022}); }},
       {name: "Rotorët e dronit", pitch: 880, turn: 760, motor: 175,
-        move: () => { motorSound(175, .4, {type: "sawtooth", cutoff: 1250, to: 160, pulse: 32, volume: .042}); swish(.36, 2100, .034); }},
+        move: d => { motorSound(165, d, {type: "sawtooth", cutoff: 1250, to: 190, pulse: 34, depth: .3, volume: .045}); swish(d * .9, 2100, .036); }},
       {name: "Motori dhe rrotat e roverit", pitch: 440, turn: 240, motor: 85,
-        move: () => { motorSound(85, .36, {type: "sawtooth", cutoff: 650, pulse: 8, volume: .068}); swish(.24, 650, .04); tone(130, .1, {to: 90, delay: .18, volume: .04}); }},
-      {name: "Sonari i robotit nënujor", pitch: 587, turn: 480, motor: 65,
-        move: () => { motorSound(65, .34, {volume: .03, cutoff: 500, pulse: 3}); swish(.28, 470, .032); tone(620, .28, {to: 490, volume: .065, partials: [1, .05]}); tone(980, .15, {delay: .16, volume: .018}); }},
-      {name: "Pulset e robotit të sigurisë", pitch: 740, turn: 660, motor: 220,
-        move: () => { motorSound(220, .18, {pulse: 18, cutoff: 1400, volume: .04}); [440, 660, 880].forEach((n, i) => tone(n, .1, {delay: i * .065, volume: .045, partials: [1, .12]})); }},
+        move: d => { motorSound(80, d, {type: "sawtooth", cutoff: 620, to: 98, pulse: 9, volume: .07}); [0, .3, .62].forEach(t => swish(.1, 750, .04, t * d)); }},
+      {name: "Flluskat e robotit nënujor", pitch: 587, turn: 480, motor: 65,
+        move: d => { motorSound(65, d, {volume: .03, cutoff: 420, pulse: 5}); swish(d, 420, .035); bubbles(d < .3 ? 2 : 4, .04); }},
+      {name: "Hapat e rëndë të robotit të sigurisë", pitch: 740, turn: 660, motor: 220,
+        move: d => [0, d / 2].forEach(t => { thump(125, t, .14, .14); tone(1180, .07, {delay: t + .01, volume: .018, partials: [1, .5, .3]}); })},
       {name: "Zinxhirët e robotit të fabrikës", pitch: 392, turn: 310, motor: 72,
-        move: () => { motorSound(72, .39, {type: "sawtooth", cutoff: 480, pulse: 14, depth: .38, volume: .065}); [0, .12, .24].forEach(delay => tone(150, .055, {delay, to: 75, volume: .045, partials: [1, .3]})); swish(.19, 520, .025); }},
-      {name: "Impulset e robotit të laboratorit", pitch: 1047, turn: 940, motor: 280,
-        move: () => { motorSound(280, .23, {cutoff: 1400, pulse: 7, volume: .035}); tone(1047, .16, {volume: .04}); tone(1568, .2, {delay: .12, volume: .025}); }},
+        move: d => { motorSound(72, d, {type: "sawtooth", cutoff: 480, pulse: 14, depth: .38, volume: .065}); [0, .25, .5, .75].forEach(t => { thump(165, t * d, .05, .05); swish(.04, 1700, .02, t * d); }); }},
+      {name: "Hapat e lehtë të robotit të laboratorit", pitch: 1047, turn: 940, motor: 280,
+        move: d => { [0, d / 2].forEach(t => thump(290, t, .075, .08)); tone(1320, .09, {delay: d * .25, to: 1560, volume: .02, partials: [1]}); }},
       {name: "Skaneri i robotit të sensorëve", pitch: 784, turn: 1250, motor: 235,
-        move: () => { motorSound(235, .2, {pulse: 5, volume: .035}); [0, .1, .2].forEach(delay => tone(1650, .075, {delay, to: 1050, volume: .038, partials: [1, .04]})); }},
+        move: d => { motorSound(150, d, {to: 175, cutoff: 800, pulse: 11, volume: .05}); tone(1650, .08, {delay: d * .3, to: 1050, volume: .03, partials: [1, .04]}); }},
       {name: "Motori elektrik i robotit të dërgesave", pitch: 523, turn: 390, motor: 135,
-        move: () => { motorSound(135, .38, {to: 165, cutoff: 850, pulse: 5, depth: .12, volume: .062}); swish(.2, 900, .018); tone(784, .09, {delay: .23, volume: .027}); }},
-      {name: "Harmonia e robotit AI", pitch: 988, turn: 1175, motor: 330,
-        move: () => { [523, 784, 1047].forEach((n, i) => tone(n, .27, {delay: i * .06, volume: .038, partials: [1, .16, .035]})); swish(.16, 3200, .014); }}
+        move: d => { motorSound(130, d, {to: 185, cutoff: 850, pulse: 5, depth: .12, volume: .065}); swish(d * .7, 900, .022); }},
+      {name: "Hapat e robotit AI", pitch: 988, turn: 1175, motor: 330,
+        move: d => { [0, d / 2].forEach((t, i) => { thump(250, t, .075, .08); tone(i ? 784 : 659, .16, {delay: t, volume: .024, partials: [1, .12]}); }); }}
     ];
+
+    // Collected items sound like themselves.
+    const itemSounds = {
+      "🔋": () => { motorSound(180, .42, {to: 760, cutoff: 1800, pulse: 22, volume: .055}); [880, 1175].forEach((n, i) => tone(n, .2, {delay: .34 + i * .08, volume: .05})); },
+      "📦": () => { thump(150, 0, .16, .16); swish(.13, 900, .05, .03); [659, 880].forEach((n, i) => tone(n, .18, {delay: .2 + i * .09, volume: .045})); },
+      "📡": () => [1400, 1400, 1850].forEach((n, i) => tone(n, .09, {delay: i * .13, volume: .045, partials: [1, .08]})),
+      "🐚": () => { bubbles(6, 0, .06); swish(.4, 600, .04); tone(1175, .35, {delay: .3, volume: .035, partials: [1, .05]}); },
+      "🔑": () => [2093, 2637, 2349, 3136].forEach((n, i) => tone(n, .16, {delay: i * .055, volume: .035, partials: [1, .5, .25]})),
+      "⚙️": () => { [0, .07, .14, .21].forEach(t => { thump(330, t, .06, .05); tone(1500, .04, {delay: t, volume: .025, partials: [1, .6]}); }); tone(784, .22, {delay: .3, volume: .05}); },
+      "📊": () => [523, 659, 587, 880, 1047].forEach((n, i) => tone(n, .07, {delay: i * .06, volume: .045, partials: [1, .2]})),
+      "🏷️": () => { swish(.06, 2600, .06); thump(420, .06, .08, .05); tone(1047, .2, {delay: .14, volume: .045}); },
+      "🧠": () => [523, 659, 784, 988, 1319].forEach((n, i) => tone(n, .4, {delay: i * .06, volume: .035, partials: [1, .1]})),
+      "✉️": () => { swish(.16, 2200, .045); [1319, 1760].forEach((n, i) => tone(n, .28, {delay: .12 + i * .12, volume: .05, partials: [1, .15]})); },
+      "📷": () => { swish(.05, 3200, .09); thump(500, .01, .05, .04); swish(.07, 2400, .07, .1); thump(380, .11, .05, .04); },
+      "🎙️": () => [392, 494, 587, 494].forEach((n, i) => tone(n, .14, {delay: i * .11, volume: .06, partials: [1, .5, .25]})),
+      "✍️": () => [0, .1, .19, .3].forEach((t, i) => swish(.07, 3000 + i % 2 * 900, .055, t)),
+      "🗺️": () => { [0, .11].forEach(t => swish(.12, 1700, .055, t)); tone(988, .25, {delay: .24, volume: .045}); },
+      "🐱": () => { motorSound(520, .2, {type: "sawtooth", to: 860, cutoff: 1500, pulse: 6, depth: .05, volume: .06}); motorSound(860, .32, {type: "sawtooth", to: 480, cutoff: 1300, pulse: 6, depth: .05, volume: .055, delay: .17}); },
+      "🐶": () => [0, .22].forEach(t => { motorSound(330, .13, {type: "sawtooth", to: 170, cutoff: 1100, pulse: 30, depth: .1, volume: .1, delay: t}); swish(.07, 900, .04, t); }),
+      "💎": () => [1568, 2093, 2637, 3136].forEach((n, i) => tone(n, .4, {delay: i * .07, volume: .035, partials: [1, .2]})),
+      "🦠": () => { motorSound(240, .45, {type: "sawtooth", to: 75, cutoff: 700, pulse: 17, depth: .4, volume: .08}); tone(311, .3, {to: 208, volume: .045, delay: .1}); }
+    };
+
+    // Obstacles sound like what they are made of.
+    const crashSounds = {
+      generator: () => { thump(120, 0, .18, .2); motorSound(110, .3, {type: "sawtooth", to: 60, cutoff: 1800, pulse: 45, depth: .4, volume: .06, delay: .04}); },
+      chimney: () => { thump(105, 0, .2, .18); [.05, .11, .19].forEach(t => swish(.06, 900, .05, t)); },
+      asteroid: () => { thump(80, 0, .22, .26); swish(.22, 480, .06, .02); },
+      reef: () => { thump(95, 0, .16, .24); bubbles(6, .06, .05); },
+      firewall: () => { thump(130, 0, .14); [392, 311].forEach((n, i) => motorSound(n, .16, {type: "sawtooth", to: n, cutoff: 1100, pulse: 40, depth: .1, volume: .055, delay: .05 + i * .17})); },
+      machine: () => { thump(140, 0, .18, .16); [880, 1310].forEach((n, i) => tone(n, .35, {delay: .02 + i * .05, volume: .035, partials: [1, .7, .45]})); },
+      server: () => { thump(150, 0, .16); [660, 520, 390].forEach((n, i) => tone(n, .09, {delay: .08 + i * .09, volume: .045, partials: [1, .4]})); },
+      electric: () => { [0, .09, .2].forEach(t => swish(.06, 4200, .08, t)); motorSound(95, .32, {type: "sawtooth", to: 130, cutoff: 2400, pulse: 48, depth: .45, volume: .075}); },
+      barrier: () => { thump(170, 0, .18, .14); tone(620, .3, {delay: .01, volume: .04, partials: [1, .6, .4]}); },
+      node: () => { thump(130, 0, .15); [784, 415, 622].forEach((n, i) => tone(n, .07, {delay: .05 + i * .07, to: n * .6, volume: .045, partials: [1, .5]})); },
+      edge: () => { thump(120, 0, .15, .16); tone(240, .2, {to: 160, delay: .06, volume: .05}); }
+    };
 
     function characterIndex() {
       return levels[lvl].events ? (eventState?.character ?? 6) : lvl > 10 ? lvl - 4 : lvl;
@@ -342,32 +392,36 @@
     function currentCharacterSound() {
       return characterSoundProfiles[characterIndex()];
     }
-    function soundMove() {
+    function soundMove(duration = 460) {
       if (!soundEnabled) return;
       moveBeat++;
-      currentCharacterSound().move();
+      currentCharacterSound().move(duration / 1000);
     }
     function soundTurn(direction) {
       if (!soundEnabled) return;
       const profile = currentCharacterSound();
       const left = direction === "L";
-      if (lvl === 1) {
+      if (characterIndex() === 1) {
         motorSound(profile.motor, .25, {type: "sawtooth", cutoff: 1400, to: left ? 125 : 230, pulse: 36, volume: .045});
         swish(.2, 2200, .03);
-      } else if (lvl === 3) {
+      } else if (characterIndex() === 3) {
         swish(.2, 550, .025);
         tone(profile.turn, .27, {to: left ? 330 : 720, volume: .065, partials: [1, .06]});
       } else {
-        motorSound(profile.motor, .2, {to: profile.motor * (left ? .65 : 1.3), pulse: lvl === 5 ? 16 : 9, volume: .038});
+        motorSound(profile.motor, .2, {to: profile.motor * (left ? .65 : 1.3), pulse: characterIndex() === 5 ? 16 : 9, volume: .038});
         tone(profile.turn, .17, {to: profile.turn * (left ? .76 : 1.3), volume: .039, partials: [1, .1]});
         if (characterIndex() === 7) tone(profile.turn * 1.25, .06, {delay: .15, volume: .025});
         if (characterIndex() === 9) tone(profile.turn * 1.5, .22, {delay: .08, volume: .023});
       }
     }
-    function soundCollect() {
+    function soundCollect(icon) {
+      if (itemSounds[icon]) return itemSounds[icon]();
       const root = currentCharacterSound().pitch;
       [1, 1.25, 1.5, 2].forEach((ratio, i) =>
         tone(root * ratio, .28, {volume: .052, delay: i * .065, partials: [1, .15, .04]}));
+    }
+    function soundCrash(shape) {
+      (crashSounds[shape] || crashSounds.edge)();
     }
     function soundWrong() {
       const profile = currentCharacterSound();
@@ -376,7 +430,7 @@
       tone(profile.pitch * .5, .2, {volume: .034, delay: .11, to: profile.pitch * .35});
     }
     function soundSuccess() {
-      const root = currentCharacterSound().pitch * .8;
+      const root = Math.min(660, currentCharacterSound().pitch * .8);
       [1, 1.25, 1.5, 2, 1.875, 2.25, 3].forEach((ratio, i) =>
         tone(root * ratio, .38, {volume: .065, delay: i * .105}));
       [1, 1.25, 1.5].forEach(ratio => tone(root * ratio, .65, {volume: .025, delay: .66}));
@@ -506,22 +560,25 @@
       let L = levels[lvl];
       const world = worlds[eventState?.background || L.theme];
       board.dataset.world = eventState?.background || L.theme;
+      // A veil in the floor color keeps the scene quiet, also in the gaps between tiles.
+      const veil = "color-mix(in srgb, var(--floor-bottom) 62%, transparent)";
+      board.style.backgroundImage = `linear-gradient(${veil}, ${veil}), ${worldScene(board.dataset.world)}`;
       board.setAttribute("aria-label", `Harta: ${world.name}`);
       const caption = document.getElementById("mapCaption");
       caption.replaceChildren();
       const goalLabel = document.createElement("span");
-      goalLabel.className = "goalLegend";
+      goalLabel.className = "goalLegend" + (L.collectOnly || L.events ? " collectOnly" : "");
       goalLabel.textContent = L.collectOnly ?
         `${L.icon} TË MBLEDHURA: ${collected.size}/${L.collectibles.length}` : `${L.icon} CAKU`;
-      caption.appendChild(goalLabel);
-      if (!L.collectOnly && (L.collectibles || []).length) {
-        const pickupLabel = document.createElement("span");
-        pickupLabel.className = "collectibleLegend";
-        pickupLabel.textContent = "MBLIDH OBJEKTET";
-        caption.appendChild(pickupLabel);
+      if (L.collectOnly || L.events || !(L.collectibles || []).length) caption.appendChild(goalLabel);
+      else {
+        const checklist = document.createElement("div");
+        checklist.id = "missionChecklist";
+        caption.appendChild(checklist);
       }
       const obstacleLabel = document.createElement("span");
-      obstacleLabel.textContent = `Pengesë: ${world.obstacle}`;
+      obstacleLabel.className = "obstacleLegend";
+      obstacleLabel.textContent = `✕ MOS KALO: ${world.obstacle}`;
       caption.appendChild(obstacleLabel);
       board.innerHTML = "";
       for (let r = 0; r < 7; r++)
@@ -561,6 +618,29 @@
       board.appendChild(actorElement);
       positionActor();
       if (L.events) drawEventObjects();
+      updateMissionChecklist();
+    }
+
+    // Collect-then-deliver missions: tick items off and unlock the goal when all are collected.
+    function updateMissionChecklist() {
+      const list = document.getElementById("missionChecklist");
+      if (!list) return;
+      const L = levels[lvl];
+      const ready = collected.size === L.collectibles.length;
+      const chip = (className, text) => {
+        const el = document.createElement("span");
+        el.className = className;
+        el.textContent = text;
+        return el;
+      };
+      const collectRow = chip("checklistRow", ""), goalRow = chip("checklistRow", "");
+      collectRow.append(chip("checklistTitle", "1. MBLIDH:"), ...L.collectibles.map(item => {
+        const done = collected.has(`${item.r},${item.c}`);
+        return chip("collectibleLegend" + (done ? " is-done" : ""), `${done ? "✓ " : ""}${item.icon} ${item.label}`);
+      }));
+      goalRow.append(chip("checklistTitle", "2. PASTAJ SHKO TE:"), chip("goalLegend" + (ready ? "" : " is-locked"), `${ready ? "" : "🔒 "}${L.icon} CAKU`));
+      list.replaceChildren(collectRow, goalRow);
+      board.querySelector(".tile.goal")?.classList.toggle("locked", !ready);
     }
 
     function positionActor() {
@@ -938,6 +1018,27 @@
       else updateBlockShapes();
     }).observe(workspace);
 
+    // Turn blocks can switch direction in place, without dragging a new block.
+    function renderTurnChoice(element, item) {
+      const select = document.createElement("select");
+      select.className = "blockSetting turnChoice";
+      select.setAttribute("aria-label", "Drejtimi i kthesës");
+      select.add(new Option("left ↶", "L"));
+      select.add(new Option("right ↷", "R"));
+      select.value = item.type;
+      select.disabled = running;
+      ["click", "mousedown", "pointerdown"].forEach(type => select.addEventListener(type, e => e.stopPropagation()));
+      select.addEventListener("change", () => {
+        if (running) return;
+        rememberEdit();
+        item.type = item.cmd = select.value;
+        clearProgramFeedback();
+        renderProgram();
+        status.textContent = `✏️ Kthesa u ndryshua në ${item.type === "L" ? "left ↶" : "right ↷"}.`;
+      });
+      element.appendChild(select);
+    }
+
     function renderList(list, parent) {
       list.forEach((item, i) => {
         if (item.type === "EV") { renderEventHat(item,list,i,parent); return; }
@@ -979,8 +1080,8 @@
           const d = document.createElement("div");
           d.className = "workBlock " + (item.type.startsWith("EA_") ? "eventCommand" : item.type === "F" ? "f" : "t");
           d.dataset.blockId = item.id;
-          d.textContent = item.type.startsWith("EA_") ? eventActionLabels[item.type.slice(3)] : item.type === "F" ? "move forward" : item.type === "L" ?
-            "turn left ↶" : "turn right ↷";
+          d.textContent = item.type.startsWith("EA_") ? eventActionLabels[item.type.slice(3)] : item.type === "F" ? "move forward" : "turn ";
+          if (item.type === "L" || item.type === "R") renderTurnChoice(d, item);
           if (eventSettings[item.type.slice(3)]) renderEventSetting(d,item);
           wireWorkBlock(d, list, i);
           parent.appendChild(d);
@@ -1014,9 +1115,7 @@
       document.getElementById('programFeedbackText').textContent = message;
       const banner = document.getElementById('programFeedback');
       banner.hidden = false;
-      if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        banner.animate([{transform:'translateX(0)'}, {transform:'translateX(-4px)'}, {transform:'translateX(4px)'}, {transform:'translateX(0)'}], {duration:260});
-      }
+      banner.animate([{transform:'translateX(0)'}, {transform:'translateX(-4px)'}, {transform:'translateX(4px)'}, {transform:'translateX(0)'}], {duration:260});
       highlightFeedbackBlock();
     }
 
@@ -1050,7 +1149,9 @@
       const key = `${item.r},${item.c}`;
       if (collected.has(key)) return;
       collected.add(key);
-      soundCollect();
+      updateMissionChecklist();
+      soundCollect(item.icon);
+      collectEffect(item.r, item.c, item.icon);
       if (L.collectOnly) {
         document.querySelector("#mapCaption .goalLegend").textContent =
           `${L.icon} TË MBLEDHURA: ${collected.size}/${L.collectibles.length}`;
@@ -1123,25 +1224,105 @@
     }
 
     async function animateActor(frames, duration, easing = "ease-in-out") {
-      const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Movement is part of the lesson, so it ignores the system "disable animations" setting.
       const animation = actorElement.animate(frames, {
-        duration: reduced ? 1 : duration, easing
+        duration, easing
       });
       try { await animation.finished; } catch { /* Reset cancels the current move. */ }
+    }
+
+    // Short decorative particles on the map. They never affect the program and remove themselves.
+    function mapEffect(row, column, items, duration = 600) {
+      const tile = board.querySelector(`[data-cell="${row},${column}"]`);
+      if (!tile) return;
+      const size = tile.offsetWidth;
+      const layer = document.createElement("span");
+      layer.className = "mapFx";
+      layer.setAttribute("aria-hidden", "true");
+      layer.style.cssText = `left:${tile.offsetLeft}px;top:${tile.offsetTop}px;width:${size}px;height:${tile.offsetHeight}px;font-size:${size * .48}px`;
+      items.forEach(({text = "", kind = "", x = 0, y = 0, toX = 0, toY = 0, from = .5, to = 1, delay = 0, spin = 0}) => {
+        const part = document.createElement("i");
+        part.className = kind;
+        part.textContent = text;
+        layer.appendChild(part);
+        part.animate([
+          {transform: `translate(-50%,-50%) translate(${x * size}px,${y * size}px) scale(${from})`, opacity: 0},
+          {opacity: 1, offset: .2},
+          {transform: `translate(-50%,-50%) translate(${toX * size}px,${toY * size}px) scale(${to}) rotate(${spin}deg)`, opacity: 0}
+        ], {duration, delay, easing: "ease-out", fill: "both"});
+      });
+      board.appendChild(layer);
+      setTimeout(() => layer.remove(), duration + 250);
+    }
+
+    function strideEffect(dr, dc) {
+      const motion = actorElement.querySelector(".actorFacing").className.match(/motion-(\w+)/)?.[1];
+      const back = (n, side) => ({x: -dc * .3 + (dc ? 0 : side), y: -dr * .3 + (dr ? 0 : .3), toX: -dc * n + (dc ? 0 : side * 1.7), toY: -dr * n + (dr ? 0 : .3)});
+      if (motion === "swim") mapEffect(bot.r, bot.c, [-.18, .02, .2].map((x, i) => ({kind: "bubble", x, y: .1, toX: x * 1.5, toY: -.5 - i * .12, from: .4, to: 1.1, delay: i * 70})), 620);
+      else if (motion === "fly") mapEffect(bot.r, bot.c, [0, 90].map(delay => ({kind: "airRing", y: .25, toY: .3, from: .3, to: 1.7, delay})), 480);
+      else mapEffect(bot.r, bot.c, [-.2, .2].map((side, i) => ({kind: "dust", ...back(motion === "roll" ? .75 : .5, side), from: .4, to: 1.5, delay: i * 90})), 480);
+    }
+
+    function collectEffect(row, column, icon) {
+      mapEffect(row, column, [{text: icon, kind: "pickedItem", toY: -.95, from: 1, to: 1.5},
+        ...[0, 1, 2, 3, 4, 5].map(i => {
+          const angle = i * Math.PI / 3;
+          return {text: "✨", x: Math.cos(angle) * .2, y: Math.sin(angle) * .2, toX: Math.cos(angle) * .75, toY: Math.sin(angle) * .75, from: .2, to: .8, delay: 60};
+        })], 750);
+      // A happy hop; it does not delay the next command.
+      actorElement.animate([{transform: "translateY(0) scale(1)"}, {transform: "translateY(-22%) scale(1.12)", offset: .4}, {transform: "translateY(0) scale(1.06,.92)", offset: .8}, {transform: "none"}], {duration: 380, easing: "ease-out"});
+    }
+
+    // Run into the obstacle, squash, bounce back and see stars.
+    async function crashInto(row, column, dr, dc, version) {
+      const actor = actorElement;
+      const reach = actor.offsetWidth * .4;
+      const at = (n, extra = "") => `translate(${dc * reach * n}px, ${dr * reach * n}px) ${extra}`;
+      const flat = dc ? "scale(.72,1.16)" : "scale(1.16,.72)";
+      await animateActor([{transform: at(0)}, {transform: at(-.3), offset: .35}, {transform: at(1)}], 210, "ease-in");
+      if (version !== executionVersion || actor !== actorElement) return false;
+      const tile = board.querySelector(`[data-cell="${row},${column}"]`);
+      soundCrash(tile ? worlds[board.dataset.world].shape : "edge");
+      tile?.animate([0, 5, -5, 3, -3, 0].map(n => ({transform: `translate(${dc ? n : 0}px, ${dr ? n : 0}px) rotate(${n / 2}deg)`})), {duration: 340});
+      mapEffect(bot.r, bot.c, [{text: "💥", x: dc * .55, y: dr * .55, toX: dc * .55, toY: dr * .55, from: .4, to: 1.7},
+        ...[-1, 0, 1].map(n => ({text: "⭐", x: dc * .5, y: dr * .5, toX: dc * .1 + (dc ? 0 : n * .7) - dc * .35, toY: dr * .1 + (dr ? 0 : n * .7) - dr * .35 - .2, from: .2, to: .65, spin: n * 140}))], 560);
+      await animateActor([{transform: at(1, flat)}, {transform: at(-.38, "rotate(-13deg)"), offset: .4}, {transform: at(.1, "rotate(9deg)"), offset: .65}, {transform: at(-.04, "rotate(-4deg)"), offset: .84}, {transform: at(0)}], 460, "ease-out");
+      if (version !== executionVersion || actor !== actorElement) return false;
+      if (!actor.querySelector(".dizzy")) {
+        const dizzy = document.createElement("span");
+        dizzy.className = "dizzy";
+        dizzy.setAttribute("aria-hidden", "true");
+        dizzy.innerHTML = "<i>⭐</i><i>💫</i><i>⭐</i>";
+        actor.appendChild(dizzy);
+        setTimeout(() => dizzy.remove(), 1600);
+      }
+      return true;
+    }
+
+    // Let the last pickup be seen and heard before the result window opens.
+    async function celebrateGoal(version, icon) {
+      if (icon) {
+        soundCollect(icon);
+        collectEffect(bot.r, bot.c, icon);
+        const tile = board.querySelector(`[data-cell="${bot.r},${bot.c}"] .missionIcon`);
+        if (tile) tile.style.visibility = "hidden";
+      }
+      await new Promise(resolve => setTimeout(resolve, 650));
+      return version === executionVersion;
     }
 
     async function moveCharacterTo(row, column, version, duration = 460) {
       const actor = actorElement;
       const tile = board.querySelector(`[data-cell="${row},${column}"]`);
-      const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
       const left = `${tile.offsetLeft}px`, top = `${tile.offsetTop}px`;
       actor.style.setProperty('--stride-duration', `${duration}ms`);
       actor.style.setProperty('--half-stride', `${duration / 2}ms`);
       actor.classList.add('is-walking');
+      strideEffect(row - bot.r, column - bot.c);
       const animation = actor.animate([
         {left: actor.style.left, top: actor.style.top},
         {left, top}
-      ], {duration: reduced ? 1 : duration, easing: 'cubic-bezier(.35,0,.25,1)'});
+      ], {duration, easing: 'cubic-bezier(.35,0,.25,1)'});
       try {
         await animation.finished;
         if (version !== executionVersion || actor !== actorElement) return false;
@@ -1154,7 +1335,7 @@
       } finally {
         actor.classList.remove('is-walking');
       }
-      if (!reduced) await new Promise(resolve => setTimeout(resolve, 60));
+      await new Promise(resolve => setTimeout(resolve, 60));
       return version === executionVersion && actor === actorElement;
     }
 
@@ -1166,13 +1347,7 @@
         const [dr, dc] = dirs[bot.d];
         const nr = bot.r + dr, nc = bot.c + dc;
         if (nr < 0 || nr > 6 || nc < 0 || nc > 6 || L.walls.includes(`${nr},${nc}`)) {
-          soundWrong();
-          await animateActor([
-            {transform: "translate(0, 0)"},
-            {transform: `translate(${dc * 12}px, ${dr * 12}px)`, offset: .45},
-            {transform: "translate(0, 0)"}
-          ], 320);
-          if (version !== executionVersion) return false;
+          if (!await crashInto(nr, nc, dr, dc, version)) return false;
           showProgramFeedback("Pengesë! Roboti nuk mund të ecë këtu. Ndrysho bllokun e shënuar me të verdhë dhe provo përsëri.", command.id);
           session.done = true;
           return false;
@@ -1207,8 +1382,9 @@
         soundSuccess();
         const isFinalAI = lvl === levels.length - 1;
         levelModalTitle.textContent = isFinalAI ? "AI E BËRI PARASHIKIMIN!" : "MISIONI U KRYE!";
-        aiOutcome.hidden = !isFinalAI;
+        aiOutcome.hidden = !isFinalAI && !L.sortGame;
         if (isFinalAI) startAILab();
+        else if (L.sortGame) startDataGame();
         else {
           markLevelComplete();
           document.getElementById("nextLevelBtn").disabled = false;
@@ -1220,7 +1396,8 @@
       } else if (L.collectOnly) {
         showProgramFeedback(`Mblodhe ${collected.size}/${required} objekte. Mblidhi të gjitha për të përfunduar misionin.`);
       } else if (atGoal) {
-        showProgramFeedback(`Arrite në cak, por mungojnë ${required-collected.size} objekte të misionit. Plotëso rrugën dhe provo përsëri.`);
+        const missing = L.collectibles.filter(item => !collected.has(`${item.r},${item.c}`)).map(item => `${item.icon} ${item.label}`).join(", ");
+        showProgramFeedback(`Arrite te ${L.icon}, por së pari duhet të mbledhësh: ${missing}. Ndrysho rrugën dhe provo përsëri.`);
       } else showProgramFeedback(required ?
         `Mblodhe ${collected.size}/${required} objekte, por nuk arrite në cak. Ndrysho programin dhe provo përsëri.` :
         "Roboti nuk arriti te destinacioni. Ndrysho programin dhe provo përsëri.");
@@ -1247,6 +1424,9 @@
         if (!succeeded) break;
         if (session.index === session.commands.length ||
             (levels[lvl].collectOnly && collected.size === levels[lvl].collectibles.length)) {
+          const L = levels[lvl], items = L.collectibles || [];
+          const reached = collected.size === items.length && (L.collectOnly || (bot.r === L.g[0] && bot.c === L.g[1]));
+          if (reached && !await celebrateGoal(version, L.collectOnly ? null : L.icon)) return;
           finishExecution(); break;
         }
         if (singleStep) {

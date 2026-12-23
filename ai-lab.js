@@ -12,7 +12,7 @@ const aiTestCards = [
   {id: 'test-d', features: [.30, .79, .30], fur: '#ead1ad', truth: 'dog'}
 ];
 let aiLab = null;
-const aiClassName = label => label === 'cat' ? 'MACË' : 'QEN';
+const aiClassName = label => label === 'cat' ? '🐱 MACË' : '🐶 QEN';
 
 function aiAnimal(card) {
   const [ears, muzzle, whiskers] = card.features;
@@ -33,7 +33,7 @@ function aiAnimal(card) {
 
 function startAILab() {
   aiLab = {stage: 'label', labels: {}, examples: [], model: [], index: 0,
-    prediction: null, feedback: '', reviewed: false, correcting: false,
+    prediction: null, feedback: '', reviewed: false,
     correctFirst: 0, corrections: 0, rounds: 0, busy: false, complete: false};
   document.querySelector('#levelModal .modal').classList.add('aiLabModal');
   document.getElementById('levelModalTitle').textContent = 'TRAJNO ROBOTIN TËND';
@@ -50,41 +50,46 @@ function predictAnimal(features, model) {
   return closest ? closest.label : null;
 }
 
+// Every stage shows one large instruction and only the buttons needed right now.
 function renderAILab() {
   const host = document.getElementById('aiOutcome');
   host.setAttribute('aria-busy', String(aiLab.busy));
   const stageIndex = aiLab.stage === 'label' ? 0 : aiLab.stage === 'done' ? 2 : 1;
-  const steps = ['1. Etiketo', '2. Trajno dhe testo', '3. Rezultati'];
-  let content = `<div class="aiLabSteps">${steps.map((text, i) => `<span class="${i === stageIndex ? 'current' : i < stageIndex ? 'done' : ''}">${text}</span>`).join('')}</div>`;
+  const steps = ['1. Mësoje', '2. Testoje', '3. Gati!'];
+  const task = (icon, title, text = '') => `<div class="aiTask" role="status"><span aria-hidden="true">${icon}</span><div><h2>${title}</h2>${text ? `<p>${text}</p>` : ''}</div></div>`;
+  let content = `<div class="aiLabSteps">${steps.map((text, i) => `<span class="${i === stageIndex ? 'current' : i < stageIndex ? 'done' : ''}">${i < stageIndex ? '✓ ' : ''}${text}</span>`).join('')}</div>`;
   if (aiLab.stage === 'label') {
     const count = Object.keys(aiLab.labels).length;
-    const labels = new Set(Object.values(aiLab.labels));
-    content += `<h2>Kartat e misionit u hapën! 🐱 🐶 🏷️</h2><p>Etiketo katër shembujt që roboti të mësojë dallimin. Shiko veshët, feçkën dhe mustaqet.</p>
-      <div class="aiCards">${aiTrainingCards.map(card => `<article class="aiAnimalCard"><b>${card.name}</b>${aiAnimal(card)}
-      <div class="aiLabelChoices">${['cat', 'dog'].map(label => `<button type="button" data-ai="label" data-card="${card.id}" data-label="${label}" aria-pressed="${aiLab.labels[card.id] === label}">${aiClassName(label)}</button>`).join('')}</div></article>`).join('')}</div>
-      <p class="aiLabNotice" role="status">${count}/4 karta të etiketuara${count === 4 && labels.size < 2 ? ' — shto shembuj për të dyja kategoritë.' : ''}</p>
-      <button type="button" class="btn aiPrimary" data-ai="train" ${count < 4 || labels.size < 2 ? 'disabled' : ''}>🧠 TRAJNO ROBOTIN</button>`;
+    const ready = count === 4 && new Set(Object.values(aiLab.labels)).size === 2;
+    const nextCard = aiTrainingCards.find(card => !aiLab.labels[card.id])?.id;
+    content += ready ? task('🧠', 'Shumë mirë! Tani shtyp TRAJNO ROBOTIN.') :
+      count === 4 ? task('🔍', 'Shiko përsëri: ka edhe mace, edhe qen.', 'Ndrysho përgjigjen te karta që nuk përputhet.') :
+      task('👆', 'Çka është në figurë? Shtyp MACË ose QEN.', `Roboti mëson nga përgjigjet e tua. Mbeten ${4 - count} nga 4.`);
+    content += `<div class="aiCards">${aiTrainingCards.map(card => {
+      const chosen = aiLab.labels[card.id];
+      return `<article class="aiAnimalCard ${chosen ? 'is-' + chosen : card.id === nextCard ? 'is-next' : ''}">${aiAnimal(card)}
+      <div class="aiLabelChoices">${['cat', 'dog'].map(label => `<button type="button" data-ai="label" data-card="${card.id}" data-label="${label}" aria-label="${card.name}: ${aiClassName(label)}" aria-pressed="${chosen === label}">${aiClassName(label)}</button>`).join('')}</div></article>`;
+    }).join('')}</div>`;
+    if (ready) content += '<button type="button" class="btn aiPrimary" data-ai="train">🧠 TRAJNO ROBOTIN</button>';
   } else if (aiLab.stage === 'training') {
-    content += '<div class="aiTraining"><span class="aiRobot">🤖</span><h2 role="status">Roboti po mëson nga shembujt…</h2><div class="aiTrainingBar"></div><p>Etiketat e tua po bëhen pjesë e modelit.</p></div>';
+    content += '<div class="aiTraining"><span class="aiRobot">🤖</span><h2 role="status">Roboti po mëson…</h2><div class="aiTrainingBar"></div></div>';
   } else if (aiLab.stage === 'test') {
     const card = aiTestCards[aiLab.index];
-    content += `<div class="aiTestHeading"><h2>Prova ${aiLab.index + 1} / ${aiTestCards.length}</h2><span>🧠 Trajnime: ${aiLab.rounds}</span></div>
-      <p>Kjo figurë është e re. A do ta njohë roboti?</p><div class="aiTestGrid"><div class="aiNewCard">${aiAnimal(card)}<b>FIGURË E RE</b></div>
-      <div class="aiPrediction"><span class="aiRobot">🤖</span>`;
-    if (!aiLab.prediction) {
-      content += '<p>Jam gati ta provoj!</p><button type="button" class="btn aiPrimary" data-ai="predict">BËJ PARASHIKIMIN ✨</button>';
-    } else {
-      content += `<p>Roboti parashikon</p><strong>${aiClassName(aiLab.prediction)}</strong>`;
-      if (!aiLab.reviewed && !aiLab.correcting) content += '<div class="aiReview"><button type="button" data-ai="confirm">✓ Është saktë</button><button type="button" data-ai="correct">✎ Korrigjoje</button></div>';
-      if (aiLab.correcting) content += `<p>Cila është etiketa e saktë?</p><div class="aiLabelChoices">${['cat', 'dog'].map(label => `<button type="button" data-ai="teach" data-label="${label}">${aiClassName(label)}</button>`).join('')}</div>`;
-    }
-    content += `</div></div><p class="aiLabNotice" role="status">${aiLab.feedback || 'Shiko figurën dhe kontrollo përgjigjen e robotit.'}</p>`;
-    if (aiLab.reviewed) content += `<button type="button" class="btn aiPrimary" data-ai="next">${aiLab.index === aiTestCards.length - 1 ? 'SHIKO REZULTATIN 🏆' : 'FIGURA TJETËR →'}</button>`;
+    content += aiLab.reviewed ? task('✅', aiLab.feedback) :
+      aiLab.prediction ? task('🤔', 'A e ka qëlluar roboti?', 'Shiko figurën dhe shtyp PO ose JO.') :
+      task('👆', 'Figurë e re! Pyete robotin çka është.', 'Këtë figurë roboti nuk e ka parë kurrë.');
+    content += `<div class="aiTestDots" role="img" aria-label="Figura ${aiLab.index + 1} nga ${aiTestCards.length}">${aiTestCards.map((_, i) => `<i class="${i < aiLab.index || (i === aiLab.index && aiLab.reviewed) ? 'done' : i === aiLab.index ? 'current' : ''}"></i>`).join('')}</div>
+      <div class="aiTestGrid"><div class="aiNewCard">${aiAnimal(card)}</div>
+      <div class="aiPrediction"><span class="aiRobot">🤖</span><div class="aiBubble">${aiLab.prediction ? `Mendoj se është<strong>${aiClassName(aiLab.prediction)}</strong>` : 'Jam gati!'}</div></div></div>`;
+    if (aiLab.feedback && !aiLab.reviewed) content += `<p class="aiLabNotice" role="status">${aiLab.feedback}</p>`;
+    if (!aiLab.prediction) content += '<button type="button" class="btn aiPrimary" data-ai="predict">🤖 PYETE ROBOTIN</button>';
+    else if (!aiLab.reviewed) content += '<div class="aiReview"><button type="button" class="btn aiYes" data-ai="confirm">👍 PO, e qëlloi</button><button type="button" class="btn aiNo" data-ai="correct">👎 JO, gaboi</button></div>';
+    else content += `<button type="button" class="btn aiPrimary" data-ai="next">${aiLab.index === aiTestCards.length - 1 ? 'SHIKO REZULTATIN 🏆' : 'FIGURA TJETËR ➜'}</button>`;
   } else {
-    content += `<div class="aiLabFinished"><span class="aiRobot">🎓🤖</span><h2>E trajnove robotin!</h2><div class="aiLabStats"><div><b>${aiLab.correctFirst}/${aiTestCards.length}</b><span>Saktë në provën e parë</span></div><div><b>${aiLab.corrections}</b><span>Korrigjime të mësuara</span></div><div><b>${aiLab.rounds}</b><span>Trajnime</span></div></div>
-      <p>${aiLab.corrections ? 'Korrigjimet e tua iu shtuan shembujve dhe ndryshuan parashikimin e robotit.' : 'Shembujt e etiketuar e ndihmuan robotin t’i dallojë figurat.'}</p><p><b>AI mund të gabojë.</b> Kontrollimi dhe shembujt e mirë e ndihmojnë të përmirësohet.</p></div>`;
+    content += `<div class="aiLabFinished"><span class="aiRobot">🎓🤖</span><h2>E trajnove robotin!</h2><div class="aiLabStats"><div><b>${aiLab.correctFirst} nga ${aiTestCards.length}</b><span>i qëlloi vetë roboti</span></div><div><b>${aiLab.corrections}</b><span>ia mësove ti pas gabimit</span></div></div>
+      <p><b>Mbaje mend:</b> AI mëson nga shembujt dhe mund të gabojë. Prandaj njeriu e kontrollon.</p>
+      <p class="aiSimulationNote">Simulim mësimor: roboti krahason veshët, feçkën dhe mustaqet me shembujt e tu.</p></div>`;
   }
-  content += '<p class="aiSimulationNote">Simulim mësimor: roboti krahason veshët, feçkën dhe mustaqet me shembujt që ti ke etiketuar.</p>';
   host.innerHTML = content;
 }
 
@@ -106,13 +111,11 @@ async function trainAIRobot(correction = false) {
   lab.busy = false;
   lab.stage = 'test';
   if (correction) {
-    const before = lab.prediction;
     lab.prediction = predictAnimal(aiTestCards[lab.index].features, lab.model);
-    lab.correcting = false;
     lab.reviewed = true;
-    lab.feedback = `✅ Roboti mësoi nga korrigjimi: ${aiClassName(before)} → ${aiClassName(lab.prediction)}. Ky shembull u shtua në trajnim.`;
+    lab.feedback = `Bravo! Ia mësove robotit: kjo është ${aiClassName(lab.prediction)}.`;
     soundCollect();
-  } else lab.feedback = 'Trajnimi u krye! Tani testo robotin me figura që nuk i ka parë.';
+  }
   renderAILab();
   document.querySelector('#aiOutcome [data-ai="predict"], #aiOutcome [data-ai="next"]')?.focus({preventScroll: true});
 }
@@ -131,28 +134,21 @@ function handleAILabAction(event) {
     const card = aiTestCards[aiLab.index];
     if (action === 'predict' && !aiLab.prediction) {
       aiLab.prediction = predictAnimal(card.features, aiLab.model);
-      aiLab.feedback = 'Ti je kontrolluesi! A përputhet përgjigjja me figurën?';
+      aiLab.feedback = '';
       soundConnect();
     } else if (action === 'confirm' && aiLab.prediction && !aiLab.reviewed) {
       if (aiLab.prediction === card.truth) {
         aiLab.correctFirst++;
         aiLab.reviewed = true;
-        aiLab.feedback = '✅ Saktë! Roboti e njohu figurën e re.';
+        aiLab.feedback = 'Saktë! Roboti e njohu figurën.';
         soundCollect();
-      } else aiLab.feedback = '🔍 Shiko edhe një herë veshët dhe mustaqet. Roboti gaboi — ndihmoje me “Korrigjoje”.';
+      } else aiLab.feedback = '🔍 Shiko mirë veshët dhe mustaqet: a është vërtet ' + aiClassName(aiLab.prediction) + '?';
     } else if (action === 'correct' && aiLab.prediction && !aiLab.reviewed) {
-      aiLab.correcting = true;
-      aiLab.feedback = 'Zgjidh etiketën e saktë, pastaj roboti do të ritrajnohet.';
-    } else if (action === 'teach' && aiLab.correcting) {
-      if (label !== card.truth) {
-        aiLab.feedback = '🔍 Kontrollo tiparet e figurës: veshët me majë dhe mustaqet tregojnë macen; veshët e varur dhe feçka e gjatë tregojnë qenin.';
-      } else if (aiLab.prediction === label) {
-        aiLab.correctFirst++;
-        aiLab.reviewed = true;
-        aiLab.correcting = false;
-        aiLab.feedback = '✅ Përgjigjja ishte e saktë. Nuk nevojitet korrigjim.';
+      if (aiLab.prediction === card.truth) {
+        aiLab.feedback = '🔍 Shiko mirë veshët dhe mustaqet: roboti këtë herë ka të drejtë.';
       } else {
-        aiLab.examples.push({id: card.id, features: [...card.features], label});
+        // Only two classes: saying the robot is wrong also gives the right label.
+        aiLab.examples.push({id: card.id, features: [...card.features], label: card.truth});
         aiLab.corrections++;
         trainAIRobot(true); return;
       }
@@ -168,14 +164,81 @@ function handleAILabAction(event) {
       } else {
         aiLab.prediction = null;
         aiLab.reviewed = false;
-        aiLab.correcting = false;
         aiLab.feedback = '';
       }
     } else return;
   } else return;
   renderAILab();
   const target = action === 'label' ? document.querySelector(`[data-card="${button.dataset.card}"][data-label="${label}"]`) :
-    document.querySelector('#aiOutcome [data-ai="next"], #aiOutcome [data-ai="predict"], #aiOutcome [data-ai="confirm"], #aiOutcome [data-ai="teach"]');
+    document.querySelector('#aiOutcome [data-ai="next"], #aiOutcome [data-ai="predict"], #aiOutcome [data-ai="confirm"]');
   (target || document.getElementById('nextLevelBtn')).focus({preventScroll: true});
 }
 document.getElementById('aiOutcome').addEventListener('click', handleAILabAction);
+
+
+// Mission 12: sort examples by data type before giving them to the AI.
+const dataTypes = {image: '📷 PAMJE', audio: '🎙️ ZË', text: '✍️ SHKRIM'};
+const dataSamples = [
+  {icon: '🖼️', name: 'Foto e një mali', type: 'image', why: 'Foton e shohim.'},
+  {icon: '🎵', name: 'Një këngë', type: 'audio', why: 'Këngën e dëgjojmë.'},
+  {icon: '✉️', name: 'Një letër', type: 'text', why: 'Letrën e lexojmë.'},
+  {icon: '🐕', name: 'Lehja e qenit', type: 'audio', why: 'Lehjen e dëgjojmë.'},
+  {icon: '🎨', name: 'Një vizatim', type: 'image', why: 'Vizatimin e shohim.'},
+  {icon: '📖', name: 'Një tregim në libër', type: 'text', why: 'Tregimin e lexojmë.'}
+];
+let dataGame = null;
+
+function startDataGame() {
+  dataGame = {index: 0, wrong: [], solved: false, firstTry: 0};
+  document.querySelector('#levelModal .modal').classList.add('aiLabModal');
+  document.getElementById('levelModalTitle').textContent = 'NDIHMOJE AI-NË T’I NDAJË SHEMBUJT';
+  document.getElementById('nextLevelBtn').disabled = true;
+  renderDataGame();
+}
+
+function renderDataGame() {
+  const game = dataGame, sample = dataSamples[game.index];
+  const task = (icon, title, text) => `<div class="aiTask" role="status"><span aria-hidden="true">${icon}</span><div><h2>${title}</h2><p>${text}</p></div></div>`;
+  let content;
+  if (!sample) {
+    content = `<div class="aiLabFinished"><span class="aiRobot">🎉🤖</span><h2>Shembujt janë gati për AI!</h2>
+      <div class="dataGroups">${Object.entries(dataTypes).map(([type, label]) => `<div><b>${label}</b><span>${dataSamples.filter(item => item.type === type).map(item => item.icon).join(' ')}</span></div>`).join('')}</div>
+      <p>I qëllove me të parën: <b>${game.firstTry} nga ${dataSamples.length}</b></p>
+      <p><b>Mbaje mend:</b> një grup shembujsh për AI quhet <b>dataset</b>.</p></div>`;
+  } else {
+    content = game.solved ? task('✅', 'Saktë!', sample.why) :
+      task('👆', 'Çfarë lloji është ky shembull?', 'A e sheh, e dëgjon apo e lexon? Shtyp një buton.');
+    content += `<div class="aiTestDots" role="img" aria-label="Shembulli ${game.index + 1} nga ${dataSamples.length}">${dataSamples.map((_, i) => `<i class="${i < game.index || (i === game.index && game.solved) ? 'done' : i === game.index ? 'current' : ''}"></i>`).join('')}</div>
+      <div class="dataSample"><span aria-hidden="true">${sample.icon}</span><b>${sample.name}</b></div>`;
+    if (game.wrong.length && !game.solved) content += `<p class="aiLabNotice" role="status">🔍 Jo ${dataTypes[game.wrong.at(-1)]}. Provo një tjetër!</p>`;
+    content += game.solved ? `<button type="button" class="btn aiPrimary" data-sort="next">${game.index === dataSamples.length - 1 ? 'PËRFUNDO 🏆' : 'SHEMBULLI TJETËR ➜'}</button>` :
+      `<div class="dataChoices">${Object.entries(dataTypes).map(([type, label]) => `<button type="button" class="btn sort-${type}" data-sort="${type}" ${game.wrong.includes(type) ? 'disabled' : ''}>${label}</button>`).join('')}</div>`;
+  }
+  document.getElementById('aiOutcome').innerHTML = content;
+}
+
+document.getElementById('aiOutcome').addEventListener('click', event => {
+  const button = event.target.closest('[data-sort]');
+  if (!button || button.disabled || !dataGame) return;
+  const choice = button.dataset.sort, sample = dataSamples[dataGame.index];
+  if (choice === 'next' && dataGame.solved) {
+    dataGame.index++;
+    dataGame.wrong = [];
+    dataGame.solved = false;
+    if (dataGame.index === dataSamples.length) {
+      markLevelComplete();
+      document.getElementById('nextLevelBtn').disabled = false;
+      document.getElementById('levelModalTitle').textContent = 'MISIONI U KRYE!';
+      soundSuccess();
+    }
+  } else if (choice === sample?.type && !dataGame.solved) {
+    dataGame.solved = true;
+    if (!dataGame.wrong.length) dataGame.firstTry++;
+    soundCollect();
+  } else if (sample && !dataGame.solved) {
+    dataGame.wrong.push(choice);
+    soundWrong();
+  } else return;
+  renderDataGame();
+  (document.querySelector('#aiOutcome [data-sort]:not(:disabled)') || document.getElementById('nextLevelBtn')).focus({preventScroll: true});
+});

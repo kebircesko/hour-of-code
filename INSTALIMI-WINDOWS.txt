@@ -1,12 +1,13 @@
 HOUR OF CODE — INSTALIM PA INTERNET
 
+Versioni 6.1.9: animacionet e lojës punojnë edhe kur janë të fikura në Windows/Linux; harta, detyrat me AI dhe zërat janë më të qartë.
 Versioni 6.1.8: Undo kthen veprimin e fundit, rezultati pa emër kërkon konfirmim, Repeat kopjohet me Ctrl+C/Ctrl+V dhe CSV hapet me kolona në Excel.
 Versioni 6.1.7 përmirëson formulimin e detyrës 11; përfshin edhe rregullimin e Repeat.
 
 Versioni 6.1.7 përdor tërheqje të kontrolluar nga loja për maus dhe prekje.
 Nuk krijohet më pamja e zbehtë e tekstit gjatë tërheqjes.
 
-1. Kopjo Hour-Of-Code-Setup-6.1.8-x64.exe nga dosja dist në USB.
+1. Kopjo Hour-Of-Code-Setup-6.1.9-x64.exe nga dosja dist në USB.
 2. Në secilin PC Windows, hape instaluesin dhe ndiq hapat.
 3. Hape Hour Of Code nga Desktop ose Start. USB-ja mund të hiqet.
 

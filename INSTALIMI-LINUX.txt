@@ -1,18 +1,19 @@
 HOUR OF CODE — INSTALIM NË LINUX (ZORIN / UBUNTU / DEBIAN)
 
+Versioni 6.1.9: animacionet e lojës punojnë edhe kur janë të fikura në Windows/Linux; harta, detyrat me AI dhe zërat janë më të qartë.
 Versioni 6.1.8: Undo kthen veprimin e fundit, rezultati pa emër kërkon konfirmim, Repeat kopjohet me Ctrl+C/Ctrl+V dhe CSV hapet me kolona në Excel.
 Versioni 6.1.7 përmirëson formulimin e detyrës 11; përfshin edhe rregullimin e Repeat.
 
 Versioni 6.1.7 përdor tërheqje të kontrolluar nga loja për maus dhe prekje.
 Nuk krijohet më pamja e zbehtë e tekstit gjatë tërheqjes.
 
-Versioni 6.1.8, për kompjuterë 64-bit Intel/AMD (x86_64).
+Versioni 6.1.9, për kompjuterë 64-bit Intel/AMD (x86_64).
 Blloqet shtohen vetëm me drag-and-drop, edhe me ekran me prekje.
 
 INSTALIMI
 1. Hape terminalin në dosjen dist.
 2. Ekzekuto:
-   sudo apt install ./Hour-Of-Code-6.1.8-x64.deb
+   sudo apt install ./Hour-Of-Code-6.1.9-x64.deb
 3. Hape “Hour Of Code” nga menyja e aplikacioneve.
 
 Instaluesi përmban lojën dhe Electron. Nuk nevojitet Node.js.

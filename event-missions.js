@@ -2,7 +2,7 @@
 const eventMissionLevels = [
   {
     theme: 'forest', name: 'KOMANDO ROBOTIN ME EVENTE', actorName: 'Roboti i eventeve',
-    s: [3, 3, 0], g: [-1, -1], walls: ['2,2', '4,4'], icon: '🔋', events: 1, rep: false,
+    s: [3, 3, 0], g: [-1, -1], walls: ['2,2', '4,4'], icon: '🔋', character: 0, events: 1, rep: false,
     text: 'Lidh secilën shigjetë me lëvizjen përkatëse, pastaj drejto robotin te 4 bateritë.',
     tip: 'Zgjidh një event të gjelbër dhe shto move up/down/left/right. RUN aktivizon shigjetat; këtu lëvizjet janë absolute.',
     objects: [{r:0,c:3,kind:'good'}, {r:3,c:6,kind:'good'}, {r:6,c:3,kind:'good'}, {r:3,c:0,kind:'good'}]
@@ -16,9 +16,9 @@ const eventMissionLevels = [
   },
   {
     theme: 'castle', name: 'EVENTE QË JAPIN DHE HEQIN PIKË', actorName: 'Roboti i sigurisë',
-    s: [6, 3, 0], g: [-1, -1], walls: ['3,1', '3,5'], icon: '🔋', events: 3, rep: false,
-    text: 'Programo 3 evente: bateria jep 100 pikë, virusi heq 100 pikë dhe çipi bonus jep 100 pikë. Mblidh 2 bateritë dhe arri të paktën 200 pikë. Kujdes viruset!',
-    tip: 'Çdo objekt aktivizon vetëm eventin e vet. Përdor çipin bonus nëse humb pikë; RESET e rinis provën me të njëjtat blloqe.',
+    s: [6, 3, 0], g: [-1, -1], walls: ['3,1', '3,5'], icon: '🔋', character: 4, events: 3, rep: false, targetPoints: 300,
+    text: 'Programo 3 evente: bateria jep 100 pikë, virusi heq 100 pikë dhe çipi bonus jep 100 pikë. Mblidh 2 bateritë dhe çipin për 300 pikë. Shmang viruset!',
+    tip: 'Çdo objekt aktivizon vetëm eventin e vet. Nëse prek një virus, 300 pikë nuk arrihen më: shtyp RESET, blloqet mbeten.',
     objects: [{r:1,c:0,kind:'good'}, {r:1,c:6,kind:'good'}, {r:2,c:3,kind:'bad'}, {r:4,c:3,kind:'bad'}, {r:0,c:3,kind:'bonus'}]
   },
   {
@@ -58,7 +58,7 @@ function initEventMission() {
   const stage = levels[lvl].events;
   eventLabels.good = stage === 4 ? "when get message ✉️" : "when get battery 🔋";
   const keys = [...(stage === 4 ? ['start'] : []), ...(stage > 1 ? ['good'] : []), ...(stage === 3 ? ['bad','bonus'] : []), 'up','down','left','right'];
-  eventState = {handlers:{}, active:false, busy:false, points:0, touched:new Set(), history:[], heldKeys:new Set(), character:6, speed:'normal', background:null, walls:null};
+  eventState = {handlers:{}, active:false, busy:false, points:0, touched:new Set(), history:[], heldKeys:new Set(), character:levels[lvl].character ?? 6, speed:'normal', background:null, walls:null};
   looseStacks = keys.map(key => {
     const hat = makeBlock('EV_' + key);
     if (stage > 1 && key in eventDirections) hat.body.push(makeBlock('EA_' + key));
@@ -231,7 +231,7 @@ function addEventBlock(key, action) {
 function resetEventMission() {
   if (!eventState) return;
   eventState.active = false; eventState.busy = false; eventState.heldKeys.clear(); actorElement?.classList.remove('is-walking'); eventState.points = 0; eventState.touched.clear();
-  eventState.character = 6; eventState.speed = 'normal'; eventState.background = null; eventState.walls = null;
+  eventState.character = levels[lvl].character ?? 6; eventState.speed = 'normal'; eventState.background = null; eventState.walls = null;
   running = false; renderProgram(); updateEventScore();
 }
 function drawEventObjects() {
@@ -290,21 +290,27 @@ async function triggerRobotEvent(key) {
     bot.d = direction; positionActor();
     if (nr < 0 || nr > 6 || nc < 0 || nc > 6 || (state.walls || L.walls).includes(`${nr},${nc}`)) {
       blocked = true; actorElement.classList.remove('is-walking');
-      soundWrong(); showProgramFeedback('Këtu ka pengesë. Provo një drejtim tjetër.', eventHats().find(hat => hat.eventKey === key)?.body[0]?.id); return;
+      if (!await crashInto(nr, nc, dr, dc, version) || state !== eventState) return;
+      showProgramFeedback('Këtu ka pengesë. Provo një drejtim tjetër.', eventHats().find(hat => hat.eventKey === key)?.body[0]?.id); return;
     }
-    soundMove();
-    if (!await moveCharacterTo(nr, nc, version, {slow:600,normal:340,fast:180}[state.speed]) || state !== eventState) return;
+    const stride = {slow:600,normal:340,fast:180}[state.speed];
+    soundMove(stride);
+    if (!await moveCharacterTo(nr, nc, version, stride) || state !== eventState) return;
     const index = L.objects.findIndex(item => item.r === nr && item.c === nc);
     if (index >= 0 && !state.touched.has(index)) {
       const item = L.objects[index]; state.touched.add(index);
       const tile = board.querySelector(`[data-cell="${nr},${nc}"]`);
       tile.className = 'tile'; tile.replaceChildren(); tile.removeAttribute('aria-label');
-      if (L.events === 1) soundCollect();
+      const icon = L.events === 4 ? L.icon : eventObjectIcons[item.kind];
+      collectEffect(nr, nc, icon);
+      // In mission 9 the learner programs the sound; elsewhere the item always makes its own.
+      if (L.events !== 2) soundCollect(icon);
+      if (L.events === 1) { /* This mission has no pickup events. */ }
       else {
         const reaction = eventEditor.querySelector(`[data-event="${item.kind}"]`);
         reaction?.classList.add('eventFired');
         for (const action of state.handlers[item.kind]) {
-          if (action === 'sound') soundCollect();
+          if (action === 'sound' && L.events === 2) soundCollect(icon);
           if (action === 'add') state.points += 100;
           if (action === 'remove') state.points -= 100;
         }
@@ -315,14 +321,17 @@ async function triggerRobotEvent(key) {
     updateEventScore();
     const allGood = L.objects.every((item,index) => item.kind !== 'good' || state.touched.has(index));
     if (allGood && (L.events === 1 || state.points >= eventTargetPoints())) {
+      if (!await celebrateGoal(version) || state !== eventState) return;
       markLevelComplete();
       state.active = false; running = false; updateControls(); renderProgram(); soundSuccess();
       levelModalTitle.textContent = 'MISIONI U KRYE!';
       levelResult.textContent = `Koha: ${fmt(secs())} • Ekzekutime: ${runs}` + (L.events > 1 ? ` • Pikë: ${state.points}` : ' • 4 bateri');
       aiOutcome.hidden = true; document.querySelector('#levelModal .modal').classList.remove('aiLabModal');
       document.getElementById('nextLevelBtn').disabled = false; levelModal.style.display = 'grid';
-    } else if (allGood && L.events === 3 && state.points < 200) {
-      showProgramFeedback(state.touched.size === L.objects.length ? 'Pikët nuk mjaftojnë. Shtyp RESET dhe provo një rrugë tjetër.' : 'Pikët nuk mjaftojnë. Kërko çipin bonus ose shtyp RESET.');
+    } else if (L.events === 3) {
+      const available = L.objects.filter((item,i) => item.kind !== 'bad' && !state.touched.has(i)).length * 100;
+      if (state.points + available < eventTargetPoints()) showProgramFeedback('Preke virusin dhe humbe 100 pikë. Shtyp RESET dhe gjej një rrugë pa viruse.');
+      else if (allGood) showProgramFeedback('I ke të dy bateritë. Merr edhe çipin 💎 për 300 pikë.');
     }
   } finally {
     group.classList.remove('eventFired');

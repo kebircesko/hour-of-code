@@ -45,6 +45,21 @@ const assert = require('assert');
  assert.strictEqual(await ev('program.length'),1,'drag to palette deletes selected tail');
  await ev('undo()');
  assert.strictEqual(await ev('program.length'),3,'Undo restores the deleted tail');
+ await ev('program=[makeBlock("L")];renderProgram();(()=>{const s=document.querySelector("#rootZone .turnChoice");s.value="R";s.dispatchEvent(new Event("change"))})()');
+ assert.deepStrictEqual(await ev('[program[0].type,flatten(program)[0].type,document.querySelector("#rootZone .turnChoice").value]'),['R','R','R'],'turn dropdown changes direction');
+ await ev('undo()');
+ assert.strictEqual(await ev('program[0].type'),'L','Undo restores turn direction');
+ await drag('#rootZone > .workBlock',free);
+ assert.strictEqual(await ev('looseStacks.length'),1,'turn block still drags by its label');
+ // Mission 12 completes only after all examples are sorted; a wrong answer does not advance.
+ await new Promise(r=>setTimeout(r,450)); // clicks are ignored briefly after a drag
+ await ev('lvl=11;init();levels[11].collectibles.forEach(i=>collected.add(i.r+","+i.c));[bot.r,bot.c]=levels[11].g;session={};finishExecution()');
+ assert.strictEqual(await ev('completedLevels.has(11)'),false,'mission 12 waits for the sorting game');
+ await ev('document.querySelector("#aiOutcome [data-sort=audio]").click()');
+ assert.deepStrictEqual(await ev('[dataGame.index,dataGame.solved,dataGame.wrong.join()]'),[0,false,'audio'],'wrong type does not advance');
+ await ev('dataSamples.forEach(s=>{document.querySelector("#aiOutcome [data-sort="+s.type+"]").click();document.querySelector("#aiOutcome [data-sort=next]").click()})');
+ assert.deepStrictEqual(await ev('[completedLevels.has(11),document.getElementById("nextLevelBtn").disabled,dataGame.firstTry]'),[true,false,5],'sorting game completes mission 12');
+ await ev('completedLevels.delete(11);levelModal.style.display="none";lvl=0;init()');
  // Dragging Repeat from the palette preserves its selected count and unique control ID.
  await ev('selectLevel(5)');
  for (const count of [4,6,2,8]) {
