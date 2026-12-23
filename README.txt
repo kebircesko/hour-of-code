@@ -1,20 +1,21 @@
 HOUR OF CODE — SHKOLLA DIGJITALE PRIZREN (28 Shtator 2026)
 WINDOWS OFFLINE
-- Instaluesi: dist/Hour-Of-Code-Setup-6.1.7-x64.exe.
+- Instaluesi: dist/Hour-Of-Code-Setup-6.1.8-x64.exe.
 - Udhëzimet: INSTALIMI-WINDOWS.txt.
 - Paketim i ri: npm install, pastaj npm run dist:win.
 
 LINUX (ZORIN / UBUNTU / DEBIAN)
-- Instaluesi: dist/Hour-Of-Code-6.1.7-x64.deb.
-- Instalimi: sudo apt install ./dist/Hour-Of-Code-6.1.7-x64.deb
+- Instaluesi: dist/Hour-Of-Code-6.1.8-x64.deb.
+- Instalimi: sudo apt install ./dist/Hour-Of-Code-6.1.8-x64.deb
 - Udhëzimet: INSTALIMI-LINUX.txt.
 - Paketim i ri: npm install, pastaj npm run dist:linux.
 
 FIX:
+- Versioni 6.1.8: Undo kthen veprimin e fundit, rezultati pa emër kërkon konfirmim, Repeat kopjohet me Ctrl+C/Ctrl+V dhe CSV hapet me kolona në Excel.
 - Detyra 11: udhëzimi thotë qartë që kur roboti merr një mesazh duhet të shtojë 100 pikë.
 - Repeat shfaq menjëherë numrin e zgjedhur (si parazgjedhje 4). Pamja gjatë tërheqjes ruan të njëjtin numër dhe nuk dyfishon identifikuesit e fushave.
 - Tërheqja me maus dhe prekje përdor të njëjtën pamje me blloqe me ngjyra; pamja native e shfletuesit është çaktivizuar.
-- Publikimi në Netlify: ngarko dosjen dist/Hour-Of-Code-Web-6.1.7/. CSS dhe logjika kryesore përdorin URL me version për të shmangur cache-in e vjetër.
+- Publikimi në Netlify: ngarko dosjen dist/Hour-Of-Code-Web-6.1.8/. CSS dhe logjika kryesore përdorin URL me version për të shmangur cache-in e vjetër.
 - Versioni 6.1.7: teksti i ndërfaqes nuk selektohet gjatë tërheqjes së blloqeve, në web, Windows dhe Linux. Fushat e emrit dhe numrit të përsëritjeve mbeten të editueshme.
 - Emri dhe mbiemri nisin ruajtjen e skedarit automatikisht: desktop Documents/Hour Of Code/Rezultatet.csv dhe Rezultatet.json; web shkarkon CSV pas një sekonde pa shkrim ose kur del nga fusha.
 - Detyra 4: 2 sensorë të njëjtë; detyra 5: 3 çelësa të njëjtë; detyra 6: 3 mekanizma të njëjtë. Mblidhen në çfarëdo radhe, pa cak tjetër apo trajnim AI.

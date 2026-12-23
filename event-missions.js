@@ -242,7 +242,7 @@ function drawEventObjects() {
     const tile = board.querySelector(`[data-cell="${item.r},${item.c}"]`);
     tile.classList.add('eventObject', 'eventObject-' + item.kind);
     tile.innerHTML = `<span class="missionIcon">${L.events === 4 ? '✉️' : eventObjectIcons[item.kind]}</span>`;
-    tile.setAttribute('aria-label', {good:'Bateri',bad:'Virus: kujdes',bonus:'Çip bonus'}[item.kind]);
+    tile.setAttribute('aria-label', {good:L.events === 4 ? 'Mesazh' : 'Bateri',bad:'Virus: kujdes',bonus:'Çip bonus'}[item.kind]);
   });
 }
 function updateEventScore() {
@@ -264,7 +264,7 @@ function startEventMission() {
   const correctArrows = Object.keys(eventDirections).every(key => H[key].length === 1 && H[key][0] === key);
   if (!correctArrows) { showProgramFeedback('Lidh secilën shigjetë me saktësisht një lëvizje në drejtimin e saj (p.sh. when ↑ pressed → move up).'); return; }
   if (stage > 1 && (H.good.filter(a => a === 'add').length !== 1 || H.good.includes('remove') || (stage === 2 && !H.good.includes('sound')))) {
-    showProgramFeedback('Bateria duhet të japë 100 pikë: lidh një add 100 points' + (stage === 2 ? ' dhe play sound.' : '.')); return;
+    showProgramFeedback((stage === 4 ? 'Mesazhi' : 'Bateria') + ' duhet të japë 100 pikë: lidh një add 100 points' + (stage === 2 ? ' dhe play sound.' : '.')); return;
   }
   if (stage === 3 && (H.bad.filter(a => a === 'remove').length !== 1 || H.bad.includes('add') || H.bonus.filter(a => a === 'add').length !== 1 || H.bonus.includes('remove'))) {
     showProgramFeedback('Virusi duhet të heqë 100 pikë; çipi bonus duhet të shtojë 100 pikë. Lidh nga një bllok përkatës.'); return;
@@ -310,7 +310,7 @@ async function triggerRobotEvent(key) {
         }
         setTimeout(() => reaction?.classList.remove('eventFired'), 450);
       }
-      status.textContent = `${eventObjectIcons[item.kind]} U aktivizua ${L.events === 1 ? 'eventi i lëvizjes' : eventLabels[item.kind]}!`;
+      status.textContent = `${L.events === 4 ? L.icon : eventObjectIcons[item.kind]} U aktivizua ${L.events === 1 ? 'eventi i lëvizjes' : eventLabels[item.kind]}!`;
     }
     updateEventScore();
     const allGood = L.objects.every((item,index) => item.kind !== 'good' || state.touched.has(index));

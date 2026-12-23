@@ -44,7 +44,7 @@ const assert = require('assert');
  await drag('#rootZone > .workBlock:nth-child(2)',trash);
  assert.strictEqual(await ev('program.length'),1,'drag to palette deletes selected tail');
  await ev('undo()');
- assert.strictEqual(await ev('program.length'),0,'Undo retains existing remove-last-block behavior');
+ assert.strictEqual(await ev('program.length'),3,'Undo restores the deleted tail');
  // Dragging Repeat from the palette preserves its selected count and unique control ID.
  await ev('selectLevel(5)');
  for (const count of [4,6,2,8]) {

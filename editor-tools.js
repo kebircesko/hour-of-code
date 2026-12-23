@@ -43,11 +43,13 @@ function pasteEditorBlock() {
   let target=blockMenuTarget?.container || (selected?.item.body ?? selected?.list ?? currentTarget());
   let index=blockMenuTarget?.index ?? (selected&&!selected.item.body ? selected.index+1 : target?.length);
   const point=blockMenuTarget?.point;
+  const anchor=blockMenuTarget ? locateEditorBlock(blockMenuTarget.source?.id) : selected;
+  if (!point && item.type==='REP' && anchor?.item.type==='REP') {target=anchor.list;index=anchor.index+1;}
   if (!point && item.type==='REP' && [...program,...looseStacks.flat()].some(block=>block.type==='REP'&&block.body===target)) {
     showProgramFeedback('Repeat nuk mund të futet brenda një Repeat tjetër. Zgjidh Workspace ose një bllok jashtë Repeat-it.');hideBlockMenu();return;
   }
   begin();
-  if (isEvent) rememberEventEdit();
+  rememberEdit();
   if (point || item.type==='EV' || !target || (isEvent&&target===program)) {
     if (isEvent) looseStacks.forEach(stack=>{stack.auto=false;});
     const stack=[item];stack.auto=false;

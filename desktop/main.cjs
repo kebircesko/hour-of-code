@@ -38,10 +38,11 @@ if (!app.requestSingleInstanceLock()) {
         const rows = [['Renditja', 'Emri / Ekipi', 'Koha (min:sek)', 'Koha (sekonda)', 'Ekzekutime']];
         results.forEach((row,index) => rows.push([index+1, row.n,
           `${String(Math.floor(row.t/60)).padStart(2,'0')}:${String(row.t%60).padStart(2,'0')}`, row.t, row.r]));
-        const csv = '\uFEFF' + rows.map(row=>row.map(cell).join(',')).join('\r\n') + '\r\n';
-        for (const [name, content] of [['Rezultatet.json', JSON.stringify(results,null,2)], ['Rezultatet.csv', csv]]) {
+        const csv = '\uFEFF' + rows.map(row=>row.map(cell).join('\t')).join('\r\n') + '\r\n';
+        // UTF-16 with tabs: Excel splits columns regardless of the regional list separator.
+        for (const [name, content, encoding] of [['Rezultatet.json', JSON.stringify(results,null,2), 'utf8'], ['Rezultatet.csv', csv, 'utf16le']]) {
           const target = path.join(folder,name);
-          fs.writeFileSync(target+'.tmp',content,'utf8');
+          fs.writeFileSync(target+'.tmp',content,encoding);
           fs.renameSync(target+'.tmp',target);
         }
         event.returnValue = {ok:true, path:path.join(folder,'Rezultatet.csv')};

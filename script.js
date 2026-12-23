@@ -416,6 +416,7 @@
       cancelExecution();
       program = [];
       looseStacks = [];
+      editHistory = [];
       selectedContainer = null;
       runs = 0;
       bot = {
@@ -576,6 +577,7 @@
     }
     new ResizeObserver(positionActor).observe(board);
     let selectedContainer = null;
+    let editHistory = [];
     let activeDrag = null;
     let dragGhost = null;
     let blockId = 0;
@@ -769,22 +771,30 @@
       scrollToAddedBlock(item.id);
     }
 
+    // Snapshot the workspace before each edit, so Undo restores the last action.
+    function rememberEdit() {
+      if (levels[lvl].events) return rememberEventEdit();
+      editHistory.push(JSON.stringify({program, loose: looseStacks.map(stack => ({items: stack, x: stack.x, y: stack.y}))}));
+      if (editHistory.length > 200) editHistory.shift();
+    }
+
     function takeDraggedChain() {
       if (!activeDrag) return [];
-      if (levels[lvl].events) rememberEventEdit();
       if (activeDrag.source === "palette") {
         if (activeDrag.type === "REP" && !levels[lvl].rep) return [];
+        rememberEdit();
         return [makeBlock(activeDrag.type)];
       }
       const {list, index} = activeDrag;
       if (!list || index < 0 || index >= list.length) return [];
+      rememberEdit();
       return list.splice(index);
     }
 
     function removeDraggedChain() {
       if (activeDrag && activeDrag.source === "workspace") {
         const {list, index} = activeDrag;
-        if (levels[lvl].events) rememberEventEdit();
+        rememberEdit();
         list.splice(index);
         if (selectedContainer === list && !list.length) selectedContainer = program;
       }
@@ -947,12 +957,15 @@
           countEditor.onclick = e => e.stopPropagation();
           countEditor.oninput = e => {
             const value = Number(e.target.value);
-            if (value >= 2 && value <= 8) {
+            if (Number.isInteger(value) && value >= 2 && value <= 8 && value !== item.count) {
+              rememberEdit();
               item.count = value;
             }
           };
           countEditor.onchange = e => {
-            item.count = Math.max(2, Math.min(8, Number(e.target.value) || 2));
+            const value = Math.max(2, Math.min(8, Math.round(Number(e.target.value)) || 2));
+            if (value !== item.count) rememberEdit();
+            item.count = value;
             e.target.value = item.count;
             status.textContent = `✏️ Repeat u ndryshua në ${item.count} herë.`;
           };
@@ -1260,10 +1273,12 @@
     function undo() {
       if (!running) clearProgramFeedback();
       if (levels[lvl].events) return undoEventBlock();
-      if (!running) {
-        program.pop();
-        renderProgram()
-      }
+      if (running || !editHistory.length) return;
+      const saved = JSON.parse(editHistory.pop());
+      program = saved.program;
+      looseStacks = saved.loose.map(({items, x, y}) => Object.assign(items, {x, y}));
+      selectedContainer = null;
+      renderProgram();
     }
 
     function clearAll() {
@@ -1279,6 +1294,7 @@
     function performClearAll() {
       if (levels[lvl].events) return clearEventBlocks();
       if (!running) {
+        if (program.length || looseStacks.length) rememberEdit();
         program = [];
         looseStacks = [];
         selectedContainer = null;
@@ -1429,8 +1445,10 @@
       };
       const rows = [["Renditja", "Emri / Ekipi", "Koha (min:sek)", "Koha (sekonda)", "Ekzekutime"]];
       results.forEach((result, index) => rows.push([index + 1, result.n, fmt(result.t), result.t, result.r]));
-      const csv = "\uFEFF" + rows.map(row => row.map(csvCell).join(",")).join("\r\n") + "\r\n";
-      const url = URL.createObjectURL(new Blob([csv], {type: "text/csv;charset=utf-8"}));
+      const csv = "\uFEFF" + rows.map(row => row.map(csvCell).join("\t")).join("\r\n") + "\r\n";
+      // UTF-16 with tabs: Excel splits columns regardless of the regional list separator.
+      const bytes = Uint16Array.from(csv, char => char.charCodeAt(0));
+      const url = URL.createObjectURL(new Blob([bytes], {type: "text/csv;charset=utf-16le"}));
       const date = new Date();
       const stamp = [date.getFullYear(), String(date.getMonth() + 1).padStart(2, "0"), String(date.getDate()).padStart(2, "0")].join("-");
       const link = document.createElement("a");
@@ -1443,6 +1461,11 @@
       notice.textContent = automatic ?
         '✓ Shkarkimi automatik i rezultateve u nis. Skedari CSV gjendet te Downloads / Shkarkimet. Nëse shfletuesi kërkon leje për shkarkim, lejoje.' :
         `U nis shkarkimi i ${results.length} rezultateve. Skedarin mund ta hapësh në Excel ose ta bashkëngjitësh në email.`;
+    }
+
+    function requestNewStudent() {
+      if (finishedTime !== null && !scoreSaved) document.getElementById('discardScoreDialog').showModal();
+      else newStudent();
     }
 
     function newStudent() {
@@ -1598,8 +1621,11 @@
     document.getElementById("nextLevelBtn").addEventListener("click", nextLevel);
     document.getElementById("saveScoreBtn").addEventListener("click", saveScore);
     document.getElementById("downloadScoresBtn").addEventListener("click", downloadScores);
-    document.getElementById("closeFinishBtn").addEventListener("click", newStudent);
-    document.getElementById("newStudentBtn").addEventListener("click", newStudent);
+    document.getElementById("closeFinishBtn").addEventListener("click", requestNewStudent);
+    document.getElementById("newStudentBtn").addEventListener("click", requestNewStudent);
+    const discardDialog = document.getElementById('discardScoreDialog');
+    document.getElementById('keepScoreBtn').addEventListener('click', () => { discardDialog.close(); playerName.focus(); });
+    document.getElementById('discardScoreBtn').addEventListener('click', () => { discardDialog.close(); newStudent(); });
     playerName.addEventListener("keydown", event => {
       if (event.key === "Enter") saveScore();
     });

@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>Hour Of Code</title>
-  <link rel="stylesheet" href="styles.css?v=6.1.7">
+  <link rel="stylesheet" href="styles.css?v=6.1.8">
 </head>
 
 <body>
@@ -126,6 +126,14 @@
       <button id="confirmClearBtn" type="button" class="btn run">Po, pastro</button>
     </div>
   </dialog>
+  <dialog id="discardScoreDialog" class="clearConfirmDialog" aria-labelledby="discardScoreTitle" aria-describedby="discardScoreText">
+    <h2 id="discardScoreTitle">Rezultati nuk është ruajtur!</h2>
+    <p id="discardScoreText">Shkruaj emrin dhe mbiemrin që të ruhet. Nëse vazhdon pa emër, ky rezultat humbet.</p>
+    <div class="clearConfirmActions">
+      <button id="discardScoreBtn" type="button" class="btn reset">Vazhdo pa ruajtur</button>
+      <button id="keepScoreBtn" type="button" class="btn run" autofocus>Shkruaj emrin</button>
+    </div>
+  </dialog>
   <dialog id="levelTransition" class="levelTransition" aria-labelledby="transitionTitle" aria-describedby="transitionStatus">
     <div class="transitionRobot" aria-hidden="true">🤖</div>
     <p id="transitionNumber" class="transitionNumber"></p>
@@ -133,11 +141,11 @@
     <p id="transitionStatus" role="status">Po hapet detyra<span class="transitionDots" aria-hidden="true">...</span></p>
     <div class="transitionTrack" aria-hidden="true"><span></span></div>
   </dialog>
-  <script src="worlds.js?v=6.1.7"></script>
-  <script src="ai-lab.js?v=6.1.7"></script>
-  <script src="event-missions.js?v=6.1.7"></script>
-  <script src="introduction.js?v=6.1.7"></script>
-  <script src="editor-tools.js?v=6.1.7"></script>
-  <script src="script.js?v=6.1.7"></script>
+  <script src="worlds.js?v=6.1.8"></script>
+  <script src="ai-lab.js?v=6.1.8"></script>
+  <script src="event-missions.js?v=6.1.8"></script>
+  <script src="introduction.js?v=6.1.8"></script>
+  <script src="editor-tools.js?v=6.1.8"></script>
+  <script src="script.js?v=6.1.8"></script>
 </body>
 </html>
