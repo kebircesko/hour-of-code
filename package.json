@@ -1,0 +1,57 @@
+{
+  "name": "digital-school-code-quest",
+  "version": "6.1.7",
+  "description": "Hour Of Code — Digital School, lojë edukative offline",
+  "author": "Digital School",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "dist:win": "electron-builder --win --x64 --publish never",
+    "dist:linux": "node desktop/build-linux.cjs"
+  },
+  "devDependencies": {
+    "electron": "44.7.0",
+    "electron-builder": "26.15.3"
+  },
+  "build": {
+    "appId": "school.digital.codequest",
+    "productName": "Hour Of Code",
+    "electronVersion": "44.7.0",
+    "directories": { "output": "dist" },
+    "files": [
+      "desktop/main.cjs", "desktop/preload.cjs", "index.html", "styles.css", "script.js",
+      "worlds.js", "ai-lab.js", "event-missions.js", "introduction.js", "editor-tools.js", "assets/*.png", "package.json"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "linux": {
+      "target": [{ "target": "dir", "arch": ["x64"] }],
+      "executableName": "hour-of-code",
+      "icon": "assets/school-logo.png",
+      "category": "Education",
+      "artifactName": "Hour-Of-Code-${version}-${arch}.${ext}",
+      "synopsis": "Lojë edukative për programim — Digital School"
+    },
+    "win": {
+      "target": [{ "target": "nsis", "arch": ["x64"] }],
+      "executableName": "Hour Of Code",
+      "icon": "desktop/icon.ico",
+      "signExecutable": false
+    },
+    "nsis": {
+      "artifactName": "Hour-Of-Code-Setup-${version}-${arch}.${ext}",
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Hour Of Code",
+      "installerIcon": "desktop/icon.ico",
+      "uninstallerIcon": "desktop/icon.ico",
+      "deleteAppDataOnUninstall": false,
+      "runAfterFinish": true,
+      "differentialPackage": false
+    }
+  }
+}

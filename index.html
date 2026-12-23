@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="sq">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Hour Of Code</title>
+  <link rel="stylesheet" href="styles.css?v=6.1.7">
+</head>
+
+<body>
+  <div class="app">
+    <div class="top">
+      <div class="card brand">SHKOLLA DIGJITALE PRIZREN&nbsp; | &nbsp;
+        Hour Of &nbsp;<span>CODE</span></div>
+      <div class="card progress"><b id="lvlTxt"></b>
+        <nav id="dots" class="dots" aria-label="Zgjidh detyrën"></nav>
+      </div>
+      <div class="card timer"> ⏱ <span id="timer">00:00</span></div>
+    </div>
+    <div class="main">
+      <section class="card game">
+        <div id="board" class="board" role="group" aria-label="Harta e misionit"></div>
+        <div id="mapCaption" class="mapCaption"></div>
+        <div class="gameBtns"><button id="runBtn" class="btn run">▶
+            RUN</button><button id="stepBtn" class="btn step" title="Ekzekuto vetëm një komandë">⏯ STEP</button><button id="soundBtn" class="btn sound" aria-label="Fik tingujt" aria-pressed="false" title="Tingujt">♫</button></div>
+        <div id="status" class="status" role="status" aria-live="polite">💡 Koha fillon kur shton bllokun e
+          parë.</div>
+      </section>
+      <section class="card coding">
+        <div id="introduction" class="card mission" lang="sq">
+          <div class="introductionHeader">
+            <span class="instructionLabel">UDHËZIMET:</span>
+            <label class="introductionLanguage" lang="sq">
+              <span aria-hidden="true">🌐</span>
+              <select id="introductionLanguage" aria-label="Gjuha e detyrës">
+                <option value="sq" lang="sq">Shqip</option>
+                <option value="en" lang="en">English</option>
+                <option value="tr" lang="tr">Türkçe</option>
+                <option value="bs" lang="bs">Bosanski</option>
+              </select>
+            </label>
+          </div>
+          <h2 id="missionTitle"></h2>
+          <p id="conceptText" class="conceptText" hidden></p>
+          <p id="missionText"></p>
+        </div>
+        <div id="programFeedback" class="programFeedback" role="alert" hidden>
+          <span class="feedbackIcon" aria-hidden="true">⚠</span>
+          <div><strong>Kontrollo programin</strong><p id="programFeedbackText"></p></div>
+        </div>
+        <div class="codingGrid">
+          <div class="panel">
+            <div class="head">BLLOQET</div>
+            <div class="palette">
+              <div class="block f" draggable="true" data-type="F"
+                >move forward</div>
+              <div class="block t" draggable="true" data-type="L"
+                >turn left ↶</div>
+              <div class="block t" draggable="true" data-type="R"
+                >turn right ↷</div>
+              <div id="repeatPalette" class="block rep" draggable="true"
+                data-type="REP">repeat
+                <select id="repeatCount">
+                  <option>2</option>
+                  <option>3</option>
+                  <option selected>4</option>
+                  <option>5</option>
+                  <option>6</option>
+                  <option>7</option>
+                  <option>8</option>
+                </select> times</div>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="head">WORKSPACE <span id="blockCounter" class="blockCounter"></span></div>
+            <div class="workspace">
+              <div class="start">when run</div>
+              <div id="rootZone" class="dropzone"></div>
+              <div id="looseZone" class="looseZone"></div>
+              <div class="tools"><button id="undoBtn" class="small">↶
+                  Undo</button><button id="clearBtn" class="small">🗑
+                  Pastro</button></div>
+            </div>
+          </div>
+        </div>
+        <div class="card tip"><b>💡 Këshillë:</b> <span id="tip"></span></div>
+      </section>
+    </div>
+  </div>
+  <div id="levelModal" class="overlay">
+    <div class="card modal">
+      <div class="levelIcon">🌟</div>
+      <h1 id="levelModalTitle">MISIONI U KRYE!</h1>
+      <p id="levelResult"></p>
+      <div id="aiOutcome" class="aiOutcome" hidden></div>
+      <button id="nextLevelBtn" class="btn run">VAZHDO ➜</button>
+    </div>
+  </div>
+  <div id="finishModal" class="overlay" role="dialog" aria-modal="true" aria-labelledby="finishTitle">
+    <div class="card modal finishPanel">
+      <button id="closeFinishBtn" class="closeModal" type="button" aria-label="Mbyll dhe nis lojën për nxënësin tjetër" title="Mbyll dhe nis nga fillimi">×</button>
+      <div class="finishIcon">🏆</div>
+      <h1 id="finishTitle">MISIONET U KRYEN!</h1>
+      <div id="finalTime" class="finalTime"></div>
+      <p id="finalStats"></p><input id="playerName" class="name"
+        placeholder="Emri dhe mbiemri" aria-label="Emri dhe mbiemri i nxënësit" maxlength="80" required><button id="saveScoreBtn"
+        class="btn run saveScoreBtn">RUAJ
+        REZULTATIN</button>
+      <p id="scoreNotice" class="scoreNotice" role="status" aria-live="polite"></p>
+      <div class="leader"><b>🏅 REZULTATET</b>
+        <ol id="leaderboard" class="scoreList" aria-label="Rezultatet e nxënësve"></ol>
+      </div>
+      <button id="downloadScoresBtn" class="btn downloadScores" type="button">↓ SHKARKO REZULTATET PËR EXCEL</button>
+      <p id="downloadNotice" class="downloadNotice" role="status" aria-live="polite"></p>
+      <button id="newStudentBtn" class="btn newStudent" type="button">↻ NXËNËSI TJETËR — NIS NGA FILLIMI</button>
+      <p class="restartHint">Nis nga niveli 1, me kohën 00:00. Rezultatet e ruajtura mbeten në listë.</p>
+      <p class="restartHint">Shkruaj emrin dhe mbiemrin: rezultati dhe skedari CSV ruhen automatikisht.</p>
+    </div>
+  </div>
+  <dialog id="clearConfirmDialog" class="clearConfirmDialog" aria-labelledby="clearConfirmTitle" aria-describedby="clearConfirmText">
+    <h2 id="clearConfirmTitle">A je i sigurt?</h2>
+    <p id="clearConfirmText">Dëshiron t’i fshish të gjitha blloqet nga Workspace?</p>
+    <div class="clearConfirmActions">
+      <button id="cancelClearBtn" type="button" class="btn reset" autofocus>Jo</button>
+      <button id="confirmClearBtn" type="button" class="btn run">Po, pastro</button>
+    </div>
+  </dialog>
+  <dialog id="levelTransition" class="levelTransition" aria-labelledby="transitionTitle" aria-describedby="transitionStatus">
+    <div class="transitionRobot" aria-hidden="true">🤖</div>
+    <p id="transitionNumber" class="transitionNumber"></p>
+    <h2 id="transitionTitle"></h2>
+    <p id="transitionStatus" role="status">Po hapet detyra<span class="transitionDots" aria-hidden="true">...</span></p>
+    <div class="transitionTrack" aria-hidden="true"><span></span></div>
+  </dialog>
+  <script src="worlds.js?v=6.1.7"></script>
+  <script src="ai-lab.js?v=6.1.7"></script>
+  <script src="event-missions.js?v=6.1.7"></script>
+  <script src="introduction.js?v=6.1.7"></script>
+  <script src="editor-tools.js?v=6.1.7"></script>
+  <script src="script.js?v=6.1.7"></script>
+</body>
+</html>

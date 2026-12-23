@@ -1,0 +1,35 @@
+HOUR OF CODE — INSTALIM NË LINUX (ZORIN / UBUNTU / DEBIAN)
+
+Versioni 6.1.7 përmirëson formulimin e detyrës 11; përfshin edhe rregullimin e Repeat.
+
+Versioni 6.1.7 përdor tërheqje të kontrolluar nga loja për maus dhe prekje.
+Nuk krijohet më pamja e zbehtë e tekstit gjatë tërheqjes.
+
+Versioni 6.1.7, për kompjuterë 64-bit Intel/AMD (x86_64).
+Blloqet shtohen vetëm me drag-and-drop, edhe me ekran me prekje.
+
+INSTALIMI
+1. Hape terminalin në dosjen dist.
+2. Ekzekuto:
+   sudo apt install ./Hour-Of-Code-6.1.7-x64.deb
+3. Hape “Hour Of Code” nga menyja e aplikacioneve.
+
+Instaluesi përmban lojën dhe Electron. Nuk nevojitet Node.js.
+Nëse mungojnë biblioteka të sistemit, apt i instalon me internet.
+Pas instalimit, loja punon pa internet.
+I njëjti komandë instalon edhe përditësimet e ardhshme.
+
+REZULTATET
+Rezultatet ruhen te Documents/Hour Of Code/Rezultatet.csv dhe
+Rezultatet.json (ose dosja Documents e përcaktuar nga sistemi).
+Të dhënat e aplikacionit ruhen te ~/.config/DigitalSchoolCodeQuest.
+
+ÇINSTALIMI
+   sudo apt remove digital-school-code-quest
+Rezultatet personale mbeten të ruajtura.
+
+PAKETIM I RI
+Kërkon Linux x64, Node.js, npm dhe dpkg-deb:
+   npm install
+   npm run dist:linux
+Paketa .deb krijohet te dist.

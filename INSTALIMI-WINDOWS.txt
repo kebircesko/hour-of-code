@@ -1,0 +1,54 @@
+HOUR OF CODE — INSTALIM PA INTERNET
+
+Versioni 6.1.7 përmirëson formulimin e detyrës 11; përfshin edhe rregullimin e Repeat.
+
+Versioni 6.1.7 përdor tërheqje të kontrolluar nga loja për maus dhe prekje.
+Nuk krijohet më pamja e zbehtë e tekstit gjatë tërheqjes.
+
+1. Kopjo Hour-Of-Code-Setup-6.1.7-x64.exe nga dosja dist në USB.
+2. Në secilin PC Windows, hape instaluesin dhe ndiq hapat.
+3. Hape Hour Of Code nga Desktop ose Start. USB-ja mund të hiqet.
+
+Instaluesi e përmban lojën dhe motorin e saj. Nuk kërkon internet,
+Node.js, server apo shfletues të instaluar veçmas.
+Për Windows 10/11, 64-bit (x64).
+
+GJATË GARËS
+- Blloqet shtohen vetëm me drag-and-drop; klikimi ose prekja nuk i shton.
+- Për blloqet: klikim i djathtë → Copy/Paste, ose zgjidh bllokun dhe
+  përdor Ctrl+C / Ctrl+V. Repeat dhe eventi kopjohen me komandat brenda.
+- Detyra 11 personalizon karakterin, shpejtësinë, sfondin dhe hartën.
+- RUN kthehet në RESET sapo nis prova. RESET ndal robotin dhe e
+  kthen në fillim, pa fshirë blloqet; pastaj butoni bëhet sërish RUN.
+- Dropdown-i djathtas te INTRODUCTION ndryshon gjuhën e shpjegimit
+  dhe pyetjes: Shqip, English, Türkçe, Bosanski. Punon pa internet.
+- Kliko numrat 1–14 lart për të hapur cilëndo detyrë pa i përfunduar
+  të mëparshmet. Detyra e zgjedhur hapet nga fillimi, me Workspace bosh.
+- Jeshile shënon detyrat e përfunduara; e bardha detyrën aktuale.
+- Rezultati përfundimtar hapet vetëm pas të 14 detyrave dhe trajnimit AI.
+  Pas detyrës së kryer, loja vazhdon te një detyrë ende e papërfunduar.
+- F11 aktivizon/çaktivizon ekranin e plotë; Alt shfaq menynë.
+- Rezultatet ruhen veçmas në secilin PC dhe llogari Windows.
+- Në fund shkruaj emrin dhe mbiemrin: rezultati ruhet automatikisht
+  te Documents → Hour Of Code → Rezultatet.csv (hapet me Excel).
+  Në të njëjtën dosje ruhet edhe Rezultatet.json.
+  Korrigjimi i emrit përditëson të njëjtin rezultat pa e dyfishuar.
+- Skedari CSV përditësohet me të gjithë nxënësit, pa shtypur Shkarko.
+  Kopjo Rezultatet.csv në USB nga secili PC.
+- Në web, skedari CSV shkarkohet automatikisht pas shkrimit të emrit
+  dhe mbiemrit. Shfletuesi mund të kërkojë leje për shkarkimet.
+- Rezultatet e shfletuesit të përdorur më parë nuk kalojnë automatikisht
+  në programin e instaluar. Eksportoji veçmas nëse të duhen.
+- Të dhënat ruhen në %APPDATA%\DigitalSchoolCodeQuest.
+- Çinstalimi nuk i fshin automatikisht rezultatet e ruajtura.
+
+Instaluesi nuk ka certifikatë nënshkrimi digjital; Windows mund të
+shfaqë njoftim për botues të panjohur. Provoje paraprakisht në PC-të
+e garës, përfshirë hapjen dhe eksportin CSV me internetin të shkëputur.
+
+PËR ZHVILLIM / PAKETIM TË RI
+Kërkon Node.js dhe internet vetëm në kompjuterin ku krijohet instaluesi:
+  npm install
+  npm run dist:win
+Instaluesi gjendet në dist. Në Linux, paketimi për Windows mund të
+kërkojë Wine. PC-të e nxënësve përdorin vetëm instaluesin .exe.
